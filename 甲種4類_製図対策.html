@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>甲種4類 製図対策</title>
+  <meta name="claude:search"
+    content="消防設備士甲種4類の製図試験対策。①間取り図に図記号の感知器を配置して芯数つきで配線する作図問題(凡例つき)、②系統図で警戒区域を設定し配線本数を答える問題。ランダム出題と自動採点、解答例の表示つき。">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f6f7f9;
+      --sf: #fff;
+      --tx: #1d2330;
+      --mu: #667085;
+      --bd: #d0d5dd;
+      --ac: #d92d20;
+      --rm: #eaf2ff;
+      --ok: #067647;
+      --ng: #b42318
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14171c;
+        --sf: #1e232b;
+        --tx: #eceff4;
+        --mu: #9aa4b2;
+        --bd: #3a414c;
+        --ac: #f97066;
+        --rm: #1f2d45;
+        --ok: #47cd89;
+        --ng: #f97066
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #14171c;
+      --sf: #1e232b;
+      --tx: #eceff4;
+      --mu: #9aa4b2;
+      --bd: #3a414c;
+      --ac: #f97066;
+      --rm: #1f2d45;
+      --ok: #47cd89;
+      --ng: #f97066
+    }
+
+    * {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 14px/1.6 "Meiryo UI", Meiryo, sans-serif
+    }
+
+    header {
+      padding: 10px 12px 0
+    }
+
+    h1 {
+      font-size: 17px;
+      margin: 0
+    }
+
+    .mu {
+      color: var(--mu);
+      font-size: 12px
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--bd);
+      background: var(--sf)
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+      color: var(--tx);
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 7px 10px
+    }
+
+    button {
+      white-space: nowrap
+    }
+
+    button.on {
+      background: var(--ac);
+      border-color: var(--ac);
+      color: #fff
+    }
+
+    main {
+      padding: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px
+    }
+
+    .card {
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--sf);
+      padding: 10px
+    }
+
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    input[type=number] {
+      width: 5em
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .ng {
+      color: var(--ng)
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%
+    }
+
+    td {
+      border-bottom: 1px solid var(--bd);
+      padding: 4px
+    }
+
+    #cv,
+    #gv {
+      background: #fff
+    }
+
+    svg {
+      width: 100%;
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      display: block;
+      touch-action: manipulation
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    header {
+      position: relative;
+      padding-right: 70px
+    }
+
+    .credit {
+      font-size: 12px;
+      color: var(--mu);
+      margin: 2px 0 4px
+    }
+
+    #infoBtn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 13px
+    }
+
+    #infoOv {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, .5);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 16px) 12px 16px;
+      overflow: auto
+    }
+
+    .infoPanel {
+      background: var(--sf);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      padding: 12px 14px
+    }
+
+    .infoHd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      background: var(--sf);
+      padding-bottom: 6px
+    }
+
+    .infoPanel h3 {
+      font-size: 14px;
+      margin: 14px 0 4px;
+      border-left: 4px solid var(--ac);
+      padding-left: 8px
+    }
+
+    .infoPanel li {
+      margin: 2px 0
+    }
+
+    .infoPanel ul {
+      margin: 4px 0;
+      padding-left: 20px
+    }
+
+    .hb .card {
+      margin: 0 0 10px;
+      scroll-margin-top: 8px
+    }
+
+    .hb h2 {
+      font-size: 15px;
+      margin: 0 0 6px;
+      border-left: 4px solid var(--ac);
+      padding-left: 8px;
+      line-height: 1.45
+    }
+
+    .hb table {
+      table-layout: fixed;
+      margin: 6px 0
+    }
+
+    .hb th {
+      text-align: left;
+      color: var(--ac);
+      font-size: 12px;
+      border-bottom: 1px solid var(--bd);
+      padding: 6px 4px;
+      vertical-align: top
+    }
+
+    .hb td {
+      font-size: 13px;
+      vertical-align: top;
+      word-break: break-word;
+      line-height: 1.5;
+      padding: 6px 4px
+    }
+
+    .hb td.h {
+      font-weight: 700;
+      background: var(--rm)
+    }
+
+    .hb .scroll-x {
+      overflow-x: auto
+    }
+
+    .hb .table-title {
+      font-weight: 700;
+      margin: 12px 0 4px;
+      border-bottom: 2px solid var(--ac);
+      padding-bottom: 2px;
+      font-size: 13px
+    }
+
+    .hb .legend,
+    .hb .hint,
+    .hb .occ-intro {
+      font-size: 12px;
+      color: var(--mu);
+      line-height: 1.6
+    }
+
+    .hb .occ-intro {
+      margin: 0 0 8px
+    }
+
+    .hb .dk-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px
+    }
+
+    .hb .dk-toc button {
+      font-size: 12px;
+      padding: 5px 8px
+    }
+
+    /* ===== 操作ガイド(ツアー) ===== */
+    #tourBd {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: transparent
+    }
+
+    #tourHl {
+      position: fixed;
+      z-index: 61;
+      border-radius: 8px;
+      pointer-events: none;
+      box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ac), 0 0 0 9999px rgba(0, 0, 0, .62);
+      transition: top .15s, left .15s, width .15s, height .15s
+    }
+
+    #tourTip {
+      position: fixed;
+      z-index: 62;
+      width: min(340px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+      background: var(--sf);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      border-left: 4px solid var(--ac);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .35)
+    }
+
+    #tourTip .ttab {
+      font-size: 12px;
+      color: var(--ac);
+      font-weight: 700;
+      margin-bottom: 2px
+    }
+
+    #tourTip .tpg {
+      font-size: 12px;
+      color: var(--mu);
+      font-weight: 700
+    }
+
+    #tourTip .ttx {
+      margin: 4px 0 10px;
+      line-height: 1.6
+    }
+
+    #tourTip .tbt {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-wrap: wrap
+    }
+
+    #tourTip button:disabled {
+      opacity: .4
+    }
+
+    #tourStart {
+      margin: 4px 0 2px
+    }
+
+    #tourPick {
+      display: grid;
+      gap: 6px;
+      margin: 8px 0 2px
+    }
+
+    #tourPick button {
+      text-align: left
+    }
+  </style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2f4bd8">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- iPhone / iPad向け -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="アプリ短縮名">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+
+<body>
+  <header>
+    <h1>甲種4類 製図対策</h1>
+    <div class="credit">ご使用にあたっては、右上のinfoボタンから使用方法と免責事項をご確認ください。解説の条文表記は、「規則」=消防法施行規則、「令」=消防法施行令です。Made by LUCAS&amp;LAWS　K4S4G1</div><button id="infoBtn"
+      type="button" aria-label="使用方法と免責事項">info</button>
+  </header>
+  <nav id="nav"></nav>
+  <main id="m"></main>
+  <div id="infoOv" hidden>
+    <div class="infoPanel" role="dialog" aria-label="使用方法と免責事項">
+      <div class="infoHd"><b>使用方法と免責事項</b><button id="infoX" type="button">閉じる</button></div>
+      <div><button id="tourStart" type="button" class="on">使い方(操作ガイドを始める)</button>
+        <div class="mu" id="tourNote">※「使い方」を押すと、説明を見たいタブを選べます。選んだタブに切り替えて、説明が始まります。</div>
+        <div id="tourPick" hidden></div>
+      </div>
+      <h3>このアプリについて</h3>
+      <div>消防設備士 甲種4類(自動火災報知設備)の製図試験の対策用に作った練習アプリです。問題は、このアプリ用に作成したもので、過去問そのものではありません。また、配線のひき方は正解がひとつではない場合があります。このアプリ内の正解はその一例ですので、ご自身で描かれた図面を参考書などで再確認することにより理解度がより高まります。</div>
+      <h3>画面の構成と使い方</h3>
+      <ul>
+        <li><b>平面図:間違い探し</b>
+          完成した図面の誤りを探します。誤りと思う箇所をタップして×を付け(もう一度タップで消去)、「判定」を押します。見つけた数、見逃し、誤りのない箇所への×、解説が出て、図に緑の破線(円または長方形)で誤りの場所が表示されます。同じ誤りが複数の感知器に及ぶときは、どれか1つに×を付ければ1か所と数えます。個数の誤りは、その部屋のどこに×を付けても構いません。</li>
+        <li><b>平面図:製図</b> 条件と凡例に合わせて、感知器の配置と配線を自分で作図します。感知器の種類を選んで室内をタップして配置し、「終端抵抗
+          Ω」で感知器(機器収容箱内に置く場合は機器収容箱)をタップします。「配線」は、芯数を選んでから、始点→終点の順に機器をタップします。「消しゴム」で感知器・配線を消せます。「判定」で個数・種別・吹出口・配線・芯数を採点し、「解答例」で模範を重ねて表示します。
+        </li>
+        <li><b>系統図:穴埋め</b> 系統図の( )に当てはまる電線本数(IV・HIV)を入力し、質問に答えて「判定」を押します。判定後に各行の内訳(回線線・共通線など)の解説が出ます。</li>
+        <li><b>系統図:区域・本数</b> 各階の面積などの条件から、警戒区域の番号を設定し、鳴動方式を選び、区間ごとのIV・HIVの本数を入力して「判定」を押します。</li>
+        <li><b>感知器ハンドブック</b> 感知器の早見表です。目次のボタンで各項目へ移動できます。</li>
+      </ul>
+      <h3>共通の操作</h3>
+      <ul>
+        <li>「問題1〜」のボタンで問題を選びます。「ランダム」は、製図と区域・本数では条件が毎回変わり、間違い探しと穴埋めでは用意した問題から選ばれます。「次の問題」で順に進みます。</li>
+        <li>出題意図や考え方のヒントは、判定後の解説に表示します。条文番号つきの解説も、判定後に出ます。</li>
+        <li>学習の記録は保存しません(画面を閉じると消えます)。</li>
+      </ul>
+      <h3>根拠・基準値の出典</h3>
+      <ul>
+        <li>
+          解説に出てくる「規則」は消防法施行規則、「令」は消防法施行令の略です。例:「規則23条」は消防法施行規則第23条、「令21条」は消防法施行令第21条を指します。
+        </li>
+        <li>
+          消防法施行規則(2026年6月26日時点の原文)・消防法施行令(2025年10月1日時点の原文)で、感知面積・取付面の高さ・はり・取付位置・場所指定・警戒区域・配線・発信機・地区音響装置などの数値と条文を確認しています。
+        </li>
+        <li>
+          通知(平成3年消防予第240号の別表1・2)に依存する部分があります。例:就寝施設・電算機室などの環境別の適応、配線の芯数・本数の規則(2級と1級の違いを含む)、便所に感知器を置かない扱い、たて穴区画の水平距離50m以下。これらは法令の本文に条文がないため、画面の解説に「運用」「通知」と明記しています。
+        </li>
+      </ul>
+      <h3>このアプリの簡略化・限界</h3>
+      <ul>
+        <li>寸法はm単位で、縮尺どおりではありません。</li>
+        <li>問題文の「主要構造部は耐火構造」は、条文(規則23条4項3号ロの表)の「特定主要構造部を耐火構造とした防火対象物」の意味で使っています。</li>
+        <li>蓄積機能、差動式分布型、差動式スポット型の防水型、熱アナログ式などの記号はなく、問題には出しません。</li>
+        <li>感知器の配置の採点は、個数・種別・空気吹出口との距離・偏在・配線の形・終端抵抗・芯数が中心です。壁やはりからの距離など、細かい取付位置の基準は一部しか採点しません。</li>
+        <li>実際の試験の出題・採点基準とは異なる場合があります。</li>
+      </ul>
+      <h3>免責事項</h3>
+      <ul>
+        <li>本アプリは学習用であり、試験の出題内容や合格を保証するものではありません。</li>
+        <li>掲載内容は、作成時点(2026年12月)の法令・通知をもとにしていますが、正確性・完全性・最新性を保証しません。法令の改正や、所轄消防本部の運用により、取扱いが異なる場合があります。</li>
+        <li>実際の設計・施工・届出・点検には使用せず、必ず最新の法令原文、所轄消防本部の指導、有資格者(消防設備士等)の確認に従ってください。</li>
+        <li>本アプリの利用または利用できなかったことにより生じたいかなる損害についても、作成者は責任を負いません。</li>
+        <li>通知などの内容は、学習のために要約・再構成したものです。各資料の著作権は、それぞれの権利者に帰属します。</li>
+      </ul>
+      <h3>制作</h3>
+      <div>Made by LUCAS&amp;LAWS　K4S4G1<br><span class="mu">版:2026年12月20日</span></div>
+    </div>
+  </div>
+  <script>
+    const $ = s => document.querySelector(s), R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), P = a => a[R(0, a.length - 1)];
+    let S = 24; const X = m => 40 + m * S, Y = m => 20 + m * S;
+    function ms(k, h, f) { if (k == "s2") return h < 4 ? 150 : 75; return { d2: [70, 40, 35, 25], t1: [60, 30, 30, 15] }[k][(h < 4 ? 0 : 2) + (f ? 0 : 1)] }
+    const tabs = { d: "平面図:間違い探し", a: "平面図:製図", c: "系統図:穴埋め", b: "系統図:区域・本数", h: "感知器ハンドブック" }, T = {};
+    $("#nav").innerHTML = Object.entries(tabs).map(([k, v]) => `<button data-k="${k}">${v}</button>`).join("");
+    $("#nav").onclick = e => { if (e.target.dataset.k) go(e.target.dataset.k) };
+    function go(k) { document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.k == k)); T[k]() }
+    let U = 22; const INK = "#1d2330", rc = (a, b, c, d, f) => ({ k: "rect", a, b, c, d, f: f || "#fff" }), ln = (a, b, c, d) => ({ k: "line", a, b, c, d }), ci = (x, y, r, f) => ({ k: "circle", x, y, r, f: f || "#fff" }), pa = (d, f) => ({ k: "path", d, f: f || "none" }), tx = (x, y, t, fs) => ({ k: "text", x, y, t, fs });
+    const jp = (x0, bw, bh) => { const y0 = -bh / 2; return `M ${x0} ${y0} L ${x0 + bw} ${y0 + bh} M ${x0} ${y0 + bh} L ${x0 + bw} ${y0} M ${x0} 0 L ${x0 + bw} 0 M ${x0 + bw / 2} ${y0} L ${x0 + bw / 2} ${y0 + bh}` };
+    /* 図記号:間取り採寸ノートの記号定義(smoke/sadou/teion/jushin/hk_ittai)を移植 */
+    const SY = {
+      s2: { nm: "煙(光電式 2種)", ds: "光電式スポット型感知器 2種", p: [rc(-.5, -.5, .5, .5), ln(-.5, -.28, .5, -.28), tx(0, .12, "S", .66)] },
+      d2: { nm: "熱 差動式", ds: "差動式スポット型感知器", p: [pa("M -.5 -.34 L .5 -.34 L .5 -.162 A .5 .5 0 0 1 -.5 -.162 Z", "#fff"), ln(-.5, -.162, .5, -.162)] },
+      t1: { nm: "熱 定温式(防水)", ds: "定温式スポット型感知器 防水型", p: [pa("M -.5 -.31 L .5 -.31 A .5 .5 0 0 1 -.5 -.31 Z", "#fff"), ln(0, -.31, 0, .19)] },
+      B: { nm: "ベル・表示灯・発信機", ds: "ベル・表示灯・発信機(一体型)", p: [rc(-1.29, -.43, 1.29, .43), ci(-.86, 0, .43, "none"), ci(0, 0, .43, "none"), ci(.86, 0, .43, "none"), tx(0, .01, "B", .62), tx(.86, .01, "F", .62)] }
+    };
+    function sym(t, cx, cy, s) {
+      const st = `stroke="${INK}" stroke-width="${1.5 / s}" stroke-linejoin="round" stroke-linecap="round"`; let o = "";
+      SY[t].p.forEach(p => { o += p.k == "line" ? `<line x1="${p.a}" y1="${p.b}" x2="${p.c}" y2="${p.d}" ${st}/>` : p.k == "rect" ? `<rect x="${p.a}" y="${p.b}" width="${p.c - p.a}" height="${p.d - p.b}" fill="${p.f}" ${st}/>` : p.k == "circle" ? `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.f}" ${st}/>` : p.k == "path" ? `<path d="${p.d}" fill="${p.f}" ${st}/>` : `<text x="${p.x}" y="${p.y}" font-size="${p.fs}" text-anchor="middle" dominant-baseline="central" fill="${INK}">${p.t}</text>` });
+      return `<g transform="translate(${cx} ${cy}) scale(${s})">${o}</g>`
+    }
+    const thumb = t => `<svg viewBox="0 0 64 28" style="width:52px;height:24px;border:0;display:inline-block;vertical-align:middle;background:#fff">${sym(t, 32, 14, t == "B" ? 19 : t == "R" ? 24 : 20)}</svg>`;
+    const wthumb = c => `<svg viewBox="0 0 64 28" style="width:52px;height:24px;border:0;display:inline-block;vertical-align:middle;background:#fff"><line x1="4" y1="14" x2="60" y2="14" stroke="${INK}" stroke-width="1.5"/>${slash(32, 14, 1, 0, c)}</svg>`;
+    function slash(mx, my, ux, uy, c) { let o = ""; for (let k = 0; k < c; k++) { const o1 = (k - (c - 1) / 2) * 5, px = mx + ux * o1, py = my + uy * o1, nx = -uy, ny = ux; o += `<line x1="${px - nx * 5 + ux * 3}" y1="${py - ny * 5 + uy * 3}" x2="${px + nx * 5 - ux * 3}" y2="${py + ny * 5 - uy * 3}" stroke="${INK}" stroke-width="1.5"/>` } return o }
+    const LAY = [{ S: 24, W: 20, H: 14, B: [14, 7], rooms: [["jimu", "事務室", 0, 0, 12, 6, "d2", 1, 1], ["kaigi", "会議室", 12, 0, 8, 6, "d2", 1], ["rouka", "廊下", 0, 6, 20, 2, "s2", 1], ["soko", "倉庫", 0, 8, 8, 6, "d2", 1], ["kyuu", "休憩室", 8, 8, 6, 6, "d2", 1], ["yuwa", "湯沸室", 14, 8, 3, 6, "t1", 1], ["benjo", "便所", 17, 8, 3, 6, "x", 1]], vents: [[19, 1, "kaigi"]] },
+    { S: 24, W: 20, H: 14, B: [11, 7], rooms: [["jimu", "事務室", 0, 0, 10, 6, "d2", 1, 1], ["sagyo", "作業室", 10, 0, 10, 6, "d2", 1, 1], ["rouka", "廊下", 0, 6, 20, 2, "s2", 1], ["soko", "倉庫", 0, 8, 12, 6, "d2", 1], ["yuwa", "湯沸室", 12, 8, 3, 6, "t1", 1], ["koui", "更衣室", 15, 8, 5, 6, "d2", 1]], vents: [[13, .5, "sagyo"], [16, 13.5, "koui"]] },
+    { S: 16, W: 16, H: 22, B: [6, 11], zb: 8, zo: 9, beam: { r: "jimuA", x: 7 }, rooms: [["koui1", "更衣室", 0, 0, 3, 3, "d2", 1], ["ouse", "応接室", 0, 3, 3, 3, "d2", 1], ["yuwa1", "湯沸室", 0, 6, 3, 2, "t1", 1], ["jimuA", "事務室A", 3, 0, 10, 8, "d2", 1, 1], ["kaigi", "会議室", 13, 0, 3, 5, "d2", 1], ["soko1", "倉庫", 13, 5, 3, 3, "d2", 1], ["kaidan", "階段", 0, 8, 5, 3, "x", 2], ["psev", "PS・EV", 0, 11, 5, 1.5, "x", 2], ["dtoi", "男子トイレ", 0, 12.5, 5, 1.5, "x", 2], ["jtoi", "女子トイレ", 0, 14, 5, 1.5, "x", 2], ["den", "電算機室", 0, 15.5, 7, 6.5, "s2", 2], ["rouka", "廊下", 5, 8, 2, 7.5, "s2", 2], ["jimuB", "事務室B", 7, 8, 9, 10, "d2", 2, 1], ["yuwa2", "湯沸室", 7, 18, 2, 4, "t1", 2], ["koui2", "更衣室", 9, 18, 4, 4, "d2", 2], ["soko2", "倉庫", 13, 18, 3, 4, "d2", 2]], vents: [] },
+    { S: 16, W: 28, H: 24, B: [14, 11], vw: 1, rooms: [["jimu1", "事務室1", 0, 0, 20, 10, "d2", 1, 1], ["kaigi", "会議室", 20, 0, 8, 10, "d2", 1], ["rouka", "廊下", 0, 10, 28, 2, "s2", 1], ["jimu2", "事務室2", 0, 12, 16, 12, "d2", 1, 1], ["soko", "倉庫", 16, 12, 6, 12, "d2", 1], ["yuwa", "湯沸室", 22, 12, 3, 6, "t1", 1], ["benjo", "便所", 22, 18, 3, 6, "x", 1], ["kaidan", "階段", 25, 12, 3, 6, "x", 1], ["evps", "EV・PS", 25, 18, 3, 6, "x", 1]], vents: [] },
+    { S: 16, W: 24, H: 20, B: [12, 6], use: "ホテル(令別表第1(5)項イ)", fl: "の3階", sl: "この階は宿泊用の階で、客室は就寝施設として使用する場所である。", rooms: [["kyakuA", "客室A", 0, 0, 6, 5, "s2", 1, 0, 0, 1], ["kyakuB", "客室B", 6, 0, 6, 5, "s2", 1, 0, 0, 1], ["kyakuC", "客室C", 12, 0, 6, 5, "s2", 1, 0, 0, 1], ["kyakuD", "客室D", 18, 0, 6, 5, "s2", 1, 0, 0, 1], ["rouka", "廊下", 0, 5, 24, 2, "s2", 1], ["staff", "従業員室", 0, 7, 8, 6, "d2", 1], ["banq", "宴会場", 8, 7, 16, 13, "s2", 1, 0, 8], ["yuwa", "湯沸室", 0, 13, 4, 3, "t1", 1], ["benjo", "便所", 4, 13, 4, 3, "x", 1], ["kaidan", "階段", 0, 16, 4, 4, "x", 1], ["evps", "EV・PS", 4, 16, 4, 4, "x", 1]], vents: [] }];
+    const K = r => r[8] ? Q.ok : (Q.mado && r[6] == "d2" ? "s2" : r[6]), HH = r => r[9] || (r[8] ? Q.h1 : Q.h2), acc = r => r[6] == "x" ? [] : (r[0] == "rouka" || r[0] == "den" || r[10] || HH(r) >= 8) ? ["s2"] : r[6] == "t1" ? ["t1"] : Q.mado ? ["s2"] : Q.law ? ["d2"] : ["d2", "s2"], bx = z => Q.zm[z] != "e", cr = z => Q.zm[z] == "b4" ? 4 : 2, zc = z => String.fromCharCode(0x2460 + z - 1 + (Q.L.zo || 0)), zof = id => Q.L.rooms.find(r => r[0] == id)[7];
+    function parts(r, k0) {
+      const k = k0 || K(r), [id, , x, y, w, h] = r; if (k == "x") return [{ x1: x, x2: x + w, n: 0 }]; const A = ms(k, HH(r), Q.f), B = Q.L.beam;
+      if (B && B.r == id && Q.bd >= (k == "s2" ? .6 : .4)) return [[x, B.x], [B.x, x + w]].map(p => ({ x1: p[0], x2: p[1], n: Math.ceil((p[1] - p[0]) * h / A) }));
+      return [{ x1: x, x2: x + w, n: id == "rouka" ? Math.ceil(Math.max(w, h) / 30) : Math.ceil(w * h / A) }]
+    }
+    let Q, dets, wires, tool, sel, showAns, bom = false, FM = false, FMshow = false, xs = [], errs = [];
+    const PA = [
+      { l: 0, f: 1, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "e" }, i: "製図の基本手順を一通り行う:①感知面積で個数を求める(端数は切り上げ) ②廊下は煙感知器 ③便所には置かない ④空気吹出口から1.5m以上離す ⑤送り配線で、最後の感知器に終端抵抗。", n: "①差動式2種なら事務室72㎡÷70㎡=1.03→切り上げて2個(煙なら72÷150→1個)(規則23条4項3号ロの表・7号ホ)。②廊下は煙感知器(同5項2号)。③便所は感知器を置かない扱い(運用。令・規則の条文には明記がなく、規則23条6項3号の括弧書きに便所が出てくる程度)。④空気吹出口から1.5m以上離す(同4項8号)。⑤送り配線とし、回路の末端に終端器(規則24条1号イ)。⑥湯沸室は水蒸気が多量に滞留するため煙は不可で、熱は定温式(防水)。差動式スポット型の防水型も通知上は適応だが、本アプリの「熱 差動式」は非防水型の記号なので使えない(別表第1・通知)。" },
+      { l: 1, f: 0, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "e" }, i: "主要構造部が非耐火だと感知面積が小さくなる。耐火の表と取り違えずに個数を求める。", n: "非耐火は感知面積が小さい(4m未満:差動式2種40㎡・定温式1種30㎡)。事務室60÷40=2個、作業室2個、倉庫72÷40=2個、更衣室30÷40=1個、湯沸室18÷30=1個(規則23条4項3号ロの表)。耐火の表と取り違えないこと。" },
+      { l: 1, f: 1, h1: 2.8, h2: 2.8, ok: "s2", bd: 0, mado: 1, zm: { 1: "e" }, i: "無窓階の居室は煙感知器等にする。湯沸室は水蒸気が多量に滞留するため煙は不可で、熱(定温式)にする。無窓階の条件を見落とさない。", n: "無窓階は居室に煙感知器等を設ける(規則23条5項6号)。湯沸室は水蒸気が多量に滞留するため煙感知器は不可(同4項1号ニ(イ))で、適応する熱感知器(定温式)にする。" },
+      { l: 0, f: 1, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "b" }, i: "終端抵抗を機器収容箱内に置く回路の描き方。機器収容箱から出て戻る回路にし、同じ経路で戻る部分は4芯、別の経路で戻る部分(輪)は2芯。機器収容箱にΩを記入する。", n: "終端抵抗を機器収容箱内に置く区域は、機器収容箱から出て感知器を経由し機器収容箱へ戻る回路にする。同じ経路で戻る部分は4芯、別の経路で戻る部分(輪)は2芯。機器収容箱にΩを記入する。感知器の個数は問題1と同じ(耐火・天井2.8m)。図では、戻りの線を別に描かず、4芯の区間が行きと戻りを兼ねる。最後の感知器からは、輪の2芯で途中の感知器につなぐ。" },
+      { l: 2, f: 0, h1: 3.6, h2: 2.8, ok: "d2", bd: .4, mado: 0, zm: { 1: "e", 2: "e" }, i: "熱感知器は深さ0.4m以上のはりで感知区域が分かれる(区画ごとに個数を数える)。あわせて、警戒区域ごとに回路を分けることを確認する。", n: "熱感知器は0.4m以上のはりで感知区域が分かれる(規則23条4項3号ロ)。事務室Aは32㎡+48㎡の2区画で、非耐火の差動式2種(40㎡)は1+2=3個(はりなしなら80÷40=2個)。煙を選ぶ場合は0.4mのはりでは区画されず80÷150→1個。回路は区域⑩・⑪ごとに別にし、どちらも最後の感知器にΩ(2芯)。電算機室は燻焼火災のおそれがあるため煙感知器のみ(別表第2・通知)。" },
+      { l: 2, f: 1, h1: 4.2, h2: 2.8, ok: "s2", bd: .4, mado: 0, zm: { 1: "e", 2: "e" }, i: "同じ0.4mのはりでも、煙感知器は区画されない(煙は0.6m以上で区画)。天井高4m以上は感知面積が小さくなる(煙は75㎡)。", n: "事務室は熱・煙のどちらでもよいが、選んだ種別で個数が変わる。差動式2種(耐火・4m以上は35㎡)なら、0.4mのはりで事務室Aが32㎡+48㎡に区画され1+2=3個、事務室Bは90÷35→3個。煙(4m以上は75㎡、0.6m未満のはりでは区画されない)なら事務室A=80÷75→2個、事務室B=90÷75→2個(規則23条4項3号ロ・7号ホ)。煙感知器は壁・はりから0.6m以上離す(同7号ニ)。電算機室は燻焼火災のおそれがあるため煙感知器のみ(別表第2・通知)。" },
+      { l: 3, f: 1, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "e" }, i: "見通しのよい階は、600㎡を超えても1000㎡以下なら1つの警戒区域(回路は1つ)にできる。階段・EV・PS・便所には置かない。", n: "この階は28m×24m=672㎡で600㎡を超えるが、主要な出入口から内部全体を見通せるため1000㎡以下まで1つの警戒区域にできる(令21条2項2号ただし書)。回路は1つ。事務室1=200÷70→3個、事務室2=192÷70→3個、会議室80÷70→2個、倉庫72÷70→2個、湯沸室18÷60→1個、廊下は煙1個(歩行距離28m≦30m)。便所・階段・EV・PSには感知器を置かない。" },
+      { l: 4, f: 1, h1: 3.8, h2: 3.8, ok: "d2", bd: 0, mado: 0, law: 1, zm: { 1: "e" }, i: "就寝施設(ホテルの客室・宿泊室・仮眠室など)は煙感知器にする(別表2・通知)。天井高8mの宴会場は熱スポット型が使えず煙。煙は必要な場所以外には置かない。", n: "①客室は就寝施設で、別表第2(平成3年消防予第240号。規則本文ではなく通知)により煙感知器(光電式スポット型など。蓄積機能付きの回路)。30㎡÷150㎡→1個ずつ。②宴会場は天井高8mで熱スポット型は使えず(規則23条4項2号の表)、光電式スポット型で208㎡÷75㎡=2.8→3個(4m以上は75㎡)。③廊下は煙1個(規則23条5項2号。(五)項も対象)。④従業員室は、条件により煙を置かない場所なので差動式2種(48÷70→1個)。⑤便所・階段・EV・PSには置かない。蓄積機能は図記号に表さない。" },
+      { l: 2, f: 1, h1: 3.6, h2: 2.8, ok: "s2", bd: .6, mado: 0, zm: { 1: "e", 2: "b" }, i: "取り違えやすい点を重ねた問題:①煙感知器でも0.6m以上のはりで感知区域が分かれる(熱の0.4mと取り違えない) ②電算機室は煙のみ、廊下は煙 ③湯沸室は定温式(防水) ④回路は区域ごとに別にし、区域⑪は終端抵抗を機器収容箱内に置く(同じ経路は4芯、輪は2芯)。", n: "事務室Aは深さ0.6mのはりで32㎡と48㎡に分かれる。煙(2種・4m未満は150㎡)なら1+1=2個(はりがなければ80÷150→1個)。熱(耐火・4m未満の差動式2種70㎡)で数える場合も、0.4m以上のはりで分かれるため32÷70・48÷70で1+1=2個。事務室Bは煙なら90÷150→1個、熱なら90÷70→2個。電算機室は燻焼火災のおそれがあるため煙のみ(45.5÷150→1個)、廊下は煙1個(歩行距離7.5m≦30m)、湯沸室は定温式(防水)で各1個、そのほかの居室は小さいので熱でも煙でも各1個(規則23条4項3号ロ・7号ホの表)。便所・階段・EV・PSには置かない。煙で数えると合計13個(区域⑩は7個、区域⑪は6個)。回路は区域⑩・⑪ごとに別。区域⑩は最後の感知器にΩで全区間2芯。区域⑪は機器収容箱から出て戻る回路にして機器収容箱にΩを記入し、同じ経路で戻る部分は4芯、別の経路で戻る部分(輪)は2芯。はりによる感知区域の区画は、熱感知器0.4m以上・煙感知器0.6m以上(規則23条4項3号ロ)。" },
+      { l: 3, f: 0, h1: 4.2, h2: 2.8, ok: "s2", bd: 0, mado: 1, zm: { 1: "e" }, i: "取り違えやすい点を重ねた問題:①無窓階の居室は煙感知器。煙の感知面積は構造に関係なく、4m未満150㎡・4m以上75㎡(非耐火の表は使わない) ②事務室だけ天井4.2mなので75㎡ ③湯沸室は定温式(防水) ④見通しのよい階は600㎡を超えても1警戒区域(回路は1つ) ⑤便所・階段・EV・PSには置かない。", n: "この階は無窓階なので居室は煙感知器にする(規則23条5項6号)。煙の感知面積は構造(非耐火)に関係なく、取付け面の高さで決まる(4m未満150㎡・4m以上75㎡、規則23条4項7号ホ)。事務室1=200÷75=2.67→3個、事務室2=192÷75=2.56→3個(天井4.2mなので75㎡)、会議室80÷150→1個、倉庫72÷150→1個、廊下は煙1個(歩行距離28m≦30m)。湯沸室は水蒸気が多量に滞留するため煙は不可で、定温式(防水)18㎡÷30㎡(非耐火・1種)→1個。合計10個。この階は28m×24m=672㎡で600㎡を超えるが、主要な出入口から内部全体を見通せるため1000㎡以下まで1つの警戒区域にできる(令21条2項2号ただし書)ので、回路は1つで最後の感知器にΩ(2芯)。便所・階段・EV・PSには置かない。" }];
+    let ia = 0, ib = 0;
+    const menu = (cur, mx) => `<div class="row">${Array.from({ length: mx }, (_, i) => `<button data-p="${i}" class="${cur == i ? "on" : ""}">問題${i + 1}</button>`).join("")}<button data-p="-1" class="${cur < 0 ? "on" : ""}">ランダム</button></div>`;
+    T.a = i => {
+      FM = false; if (typeof i == "number") ia = i; const p = ia >= 0 ? PA[ia] : null, L = LAY[p ? p.l : R(0, LAY.length - 1)]; S = L.S; U = Math.round(S * .9); const mado = p ? p.mado : Math.random() < .2;
+      Q = p ? { L, f: !!p.f, h1: p.h1, h2: p.h2, ok: p.ok, bd: p.bd, mado, n: p.n, zm: p.zm, law: !!p.law, i: p.i } : { L, f: Math.random() < .85, h1: P([3.6, 4.2]), h2: P([2.8, 3.6]), ok: mado ? "s2" : P(["d2", "s2"]), bd: P([.3, .4, .6]), mado, zm: P([{ 1: "e", 2: "e" }, { 1: "b", 2: "e" }, { 1: "e", 2: "b" }]), law: false, i: "ランダム出題:構造・はり・無窓階・天井高・終端抵抗の方式がいろいろ変わります。", n: "構造(耐火/非耐火)による感知面積、はりの深さ(熱0.4m・煙0.6m以上で区画)、無窓階、天井高4mの境目に注意しましょう。" };
+      dets = []; wires = []; bom = false; tool = "d2"; sel = null; showAns = false; const bm = L.beam;
+      $("#m").innerHTML = menu(ia, PA.length) + `<div class="card"><b>問題${ia >= 0 ? ia + 1 : "(ランダム)"}</b><br>${L.use || "事務所(令別表第1(15)項)"}${L.fl || (L.zb ? "の3階" : "の1階")}の設備図を、条件と凡例に基づいて完成させよ。図の外側の数値と各室の寸法の単位はmとする。<br><b>&lt;条件&gt;</b><br>1. 主要構造部は${Q.f ? "耐火" : "非耐火"}構造である。${Q.mado ? "この階は無窓階である。" : "この階は無窓階ではない。"}${L.vw ? "この階は主要な出入口から内部全体を見通すことができる。" : ""}${L.sl || ""}<br>2. ${hTxt(L)}である。${bm ? `事務室Aには、深さ${Q.bd}mの突出はりがある(点線)。` : "いずれの部分も天井面から突き出したはり等はない。"}<br>3. 各機器は、法令上必要とされる最少の個数を設置する。${Q.law ? "煙感知器は、法令上必要とされる場所以外には設置しない。" : ""}${stN(L)}<br>4. 機器収容箱(${SY.B.ds})は図の位置に設置済み。${L.zb ? "一点鎖線で警戒区域" + zc(1) + "・" + zc(2) + "に分かれ、回路は区域ごとに別とする。" : ""}${[1, 2].filter(z => L.rooms.some(r => r[7] == z)).map(z => `${L.zb ? "区域" + zc(z) + "は" : ""}${Q.zm[z] == "b" ? "終端抵抗(Ω)を機器収容箱内に設置する(配線は2芯を主体とし、4芯を適宜組み合わせる。機器収容箱から出て各感知器を経由し、機器収容箱に戻る回路とする)" : "終端抵抗(Ω)を回路の最後の感知器に設置する(配線は2芯)"}`).join("。")}。<br>5. P型1級受信機は1階に設置する。<br><b>感知器と終端抵抗を配置し、機器収容箱から区域ごとに配線せよ。</b>(配線の芯数も採点する)</div>
+ <div class="card row" id="tl"></div><svg id="cv" viewBox="0 0 ${60 + L.W * S + 30} ${40 + L.H * S}" role="img"><title>設備図</title></svg><div class="card" id="lg"></div>
+ <div class="row"><button id="g">判定</button><button id="v">解答例</button><button id="u">全消去</button><button id="x">次の問題</button></div><div class="card" id="o"><span class="mu">室内をタップで感知器を配置。「配線」は始点→終点の順に機器をタップ。終端抵抗は「終端抵抗 Ω」で感知器(機器収容箱内に置く場合は機器収容箱)をタップ。芯数は選択欄で指定。</span></div>`;
+      $("#tl").innerHTML = ["s2", "d2", "t1"].map(k => `<button data-t="${k}">${thumb(k)} ${SY[k].nm}</button>`).join("") + `<button data-t="o">終端抵抗 Ω</button><button data-t="w">配線</button><select id="cr"><option value="2">2芯</option><option value="4">4芯</option><option value="3">3芯</option><option value="5">5芯</option><option value="0">斜線なし</option></select><button data-t="e">消しゴム</button>`;
+      $("#tl").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.t) { tool = b.dataset.t; sel = null; dr() } };
+      $("#x").onclick = () => T.a(ia >= 0 ? (ia + 1) % PA.length : -1); $("#u").onclick = () => { dets = []; wires = []; bom = false; showAns = false; dr() }; $("#v").onclick = () => { showAns = !showAns; dr() }; $("#g").onclick = grade; $("#cv").onclick = clk; $("#m").onclick = e => { const b = e.target.closest("button[data-p]"); if (b) T.a(+b.dataset.p) }; dr()
+    }
+    function nodes() { const N = { B: Q.L.B }; dets.forEach(d => N[d.id] = [d.x, d.y]); return N }
+    function dev(id, t, x, y) { const cx = X(x), cy = Y(y), hw = t == "B" ? U * 1.5 : U * .7; return `<g data-n="${id}">${sel == id ? `<rect x="${cx - hw - 3}" y="${cy - hw - 3}" width="${hw * 2 + 6}" height="${hw * 2 + 6}" fill="none" stroke="#d92d20" stroke-width="2"/>` : ""}<rect x="${cx - hw}" y="${cy - hw}" width="${hw * 2}" height="${hw * 2}" fill="transparent"/>${sym(t, cx, cy, U)}</g>` }
+    function dr() {
+      document.querySelectorAll("#tl button").forEach(b => b.classList.toggle("on", b.dataset.t == tool)); const L = Q.L, N = nodes(); let s = "";
+      L.rooms.forEach(r => s += `<rect x="${X(r[2])}" y="${Y(r[3])}" width="${r[4] * S}" height="${r[5] * S}" fill="${r[0] == "rouka" ? "#eaf2ff" : "none"}" stroke="${INK}"/><text x="${X(r[2] + r[4] / 2)}" y="${Y(r[3]) + 11}" font-size="${S > 20 ? 11 : 9}" text-anchor="middle" fill="#667085">${r[1]}</text>${r[4] * S >= 40 ? `<text x="${X(r[2] + r[4] / 2)}" y="${Y(r[3]) + (S > 20 ? 23 : 20)}" font-size="9" text-anchor="middle" fill="#667085">${r[4]}×${r[5]}m</text>` : ""}`);
+      {
+        const ed = i => [...new Set(L.rooms.flatMap(r => [r[i], r[i] + r[i + 2]]))].sort((a, b) => a - b), xs = ed(2), ys = ed(3), c = "#667085";
+        xs.forEach((v, i) => { s += `<line x1="${X(v)}" y1="${Y(0) - 10}" x2="${X(v)}" y2="${Y(0) - 4}" stroke="${c}"/>`; if (i < xs.length - 1) s += `<text x="${X((v + xs[i + 1]) / 2)}" y="${Y(0) - 12}" font-size="9" text-anchor="middle" fill="${c}">${xs[i + 1] - v}</text>` });
+        ys.forEach((v, i) => { s += `<line x1="${X(0) - 8}" y1="${Y(v)}" x2="${X(0) - 2}" y2="${Y(v)}" stroke="${c}"/>`; if (i < ys.length - 1) s += `<text x="${X(0) - 10}" y="${Y((v + ys[i + 1]) / 2) + 3}" font-size="9" text-anchor="end" fill="${c}">${ys[i + 1] - v}</text>` })
+      }
+      L.vents.forEach(v => s += `<rect x="${X(v[0]) - 7}" y="${Y(v[1]) - 7}" width="14" height="14" fill="none" stroke="#667085"/>`);
+      if (L.zb) s += `<line x1="${X(0)}" y1="${Y(L.zb)}" x2="${X(L.W) + 10}" y2="${Y(L.zb)}" stroke="#d92d20" stroke-width="2" stroke-dasharray="12 3 3 3"/><text x="${X(L.W) + 14}" y="${Y(L.zb) - 8}" font-size="13" fill="#d92d20">${zc(1)}</text><text x="${X(L.W) + 14}" y="${Y(L.zb) + 16}" font-size="13" fill="#d92d20">${zc(2)}</text>`;
+      if (L.beam) { const r = L.rooms.find(r => r[0] == L.beam.r); s += `<line x1="${X(L.beam.x)}" y1="${Y(r[3])}" x2="${X(L.beam.x)}" y2="${Y(r[3] + r[5])}" stroke="#667085" stroke-width="2" stroke-dasharray="4 4"/><text transform="rotate(-90 ${X(L.beam.x) - 5} ${Y(r[3] + r[5] * .72)})" x="${X(L.beam.x) - 5}" y="${Y(r[3] + r[5] * .72)}" font-size="10" text-anchor="middle" fill="#667085" stroke="#fff" stroke-width="3" paint-order="stroke">${Q.bd}mのはり</text>` }
+      let D = dets, W = wires, bo = bom; if (showAns) { const a = ans(); D = a.d; W = a.w; bo = a.bom; D.forEach(d => N[d.id] = [d.x, d.y]) }
+      const wl = (w, i) => { const p = N[w[0]], q = N[w[1]]; if (!p || !q) return ""; const x1 = X(p[0]), y1 = Y(p[1]), x2 = X(q[0]), y2 = Y(q[1]), L2 = Math.hypot(x2 - x1, y2 - y1) || 1, c = w[2] == null ? 2 : w[2]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${showAns ? "#067647" : INK}" stroke-width="1.5" stroke-dasharray="${showAns ? "6 3" : ""}"/>` + (c ? slash((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / L2, (y2 - y1) / L2, c) : "") + (showAns ? "" : `<line data-w="${i}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="14"/>`) };
+      W.forEach((w, i) => s += wl(w, i));
+      D.forEach(d => s += dev(d.id, d.t, d.x, d.y) + (d.om ? `<text x="${X(d.x) + U * .8}" y="${Y(d.y) + U * .8}" font-size="14" fill="${INK}">Ω</text>` : "")); s += dev("B", "B", L.B[0], L.B[1]) + (bo ? `<text x="${X(L.B[0]) - U * 2.2}" y="${Y(L.B[1]) + 5}" font-size="14" fill="${INK}">Ω</text>` : ""); if (FM) s += xs.map(q => `<g stroke="#d92d20" stroke-width="3"><line x1="${X(q[0]) - 8}" y1="${Y(q[1]) - 8}" x2="${X(q[0]) + 8}" y2="${Y(q[1]) + 8}"/><line x1="${X(q[0]) + 8}" y1="${Y(q[1]) - 8}" x2="${X(q[0]) - 8}" y2="${Y(q[1]) + 8}"/></g>`).join("") + (FMshow ? errs.map((e, i) => eareas(e).map(a => a.rect ? `<rect x="${X(a.rect[0])}" y="${Y(a.rect[1])}" width="${(a.rect[2] - a.rect[0]) * S}" height="${(a.rect[3] - a.rect[1]) * S}" fill="none" stroke="#067647" stroke-width="2" stroke-dasharray="5 3"/><text x="${X(a.rect[0]) + 4}" y="${Y(a.rect[1]) + 14}" font-size="13" fill="#067647">${i + 1}</text>` : `<circle cx="${X(a.c[0])}" cy="${Y(a.c[1])}" r="${a.r * S}" fill="none" stroke="#067647" stroke-width="2" stroke-dasharray="5 3"/><text x="${X(a.c[0]) + a.r * S * .7}" y="${Y(a.c[1]) - a.r * S * .7}" font-size="13" fill="#067647">${i + 1}</text>`).join("")).join("") : ""); $("#cv").innerHTML = s; lg()
+    }
+    function lg() {
+      const c = {}, k = {}, L = Q.L; dets.forEach(d => c[d.t] = (c[d.t] || 0) + 1); wires.forEach(w => { const n = w[2] == null ? 2 : w[2]; k[n] = (k[n] || 0) + 1 });
+      const tr = (th, nm, n) => `<tr><td>${th}</td><td>${nm}</td><td>${n}</td></tr>`, ic = (b) => `<svg viewBox="0 0 64 28" style="width:52px;height:24px;border:0;display:inline-block;vertical-align:middle;background:#fff">${b}</svg>`;
+      $("#lg").innerHTML = `<b>凡例</b><table>` + ["s2", "d2", "t1"].map(t => tr(thumb(t), SY[t].ds, (c[t] || 0) + "個")).join("") + tr(thumb("B"), SY.B.ds, "1個") + tr(ic(`<text x="32" y="14" font-size="18" text-anchor="middle" dominant-baseline="central" fill="${INK}">Ω</text>`), "終端抵抗", (dets.filter(d => d.om).length + (bom ? 1 : 0)) + "個") + Object.keys(k).sort().map(n => tr(wthumb(+n), +n ? "配線 " + n + "芯" : "配線(斜線なし)", k[n] + "か所")).join("") + (L.zb ? tr(ic(`<line x1="4" y1="14" x2="60" y2="14" stroke="#d92d20" stroke-width="2" stroke-dasharray="12 3 3 3"/>`), "警戒区域境界", "") : "") + (L.beam ? tr(ic(`<line x1="4" y1="14" x2="60" y2="14" stroke="#667085" stroke-width="2" stroke-dasharray="4 4"/>`), "突出はり", "") : "") + (L.vents.length ? tr(ic(`<rect x="26" y="7" width="14" height="14" fill="none" stroke="#667085"/>`), "空気吹出口", "") : "") + `</table>`
+    }
+    function clk(ev) {
+      const svg = $("#cv"), pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()), mx = Math.round((p.x - 40) / S * 2) / 2, my = Math.round((p.y - 20) / S * 2) / 2;
+      if (FM) { if (FMshow) return; const rx = (p.x - 40) / S, ry = (p.y - 20) / S, i = xs.findIndex(q => Math.hypot(q[0] - rx, q[1] - ry) < .9); if (i >= 0) xs.splice(i, 1); else xs.push([rx, ry]); dr(); $("#fc").textContent = "×の数 " + xs.length + " / 誤り " + errs.length + "か所"; return }
+      if (showAns) return; const el = ev.target.closest("[data-n]"), wi = ev.target.dataset.w;
+      if (tool == "w") { if (el) { const id = el.dataset.n; if (sel == null) sel = id; else { if (sel != id && !wires.some(w => w.includes(sel) && w.includes(id))) wires.push([sel, id, +$("#cr").value]); sel = null } } else sel = null }
+      else if (tool == "o") { if (el) { if (el.dataset.n == "B") bom = !bom; else { const d = dets.find(d => d.id == el.dataset.n); if (d) d.om = !d.om } } }
+      else if (tool == "e") { if (el && el.dataset.n[0] == "d") { const id = el.dataset.n; dets = dets.filter(d => d.id != id); wires = wires.filter(w => !(w[0] == id || w[1] == id)) } else if (wi != null) wires.splice(+wi, 1) }
+      else if (!el) { const r = Q.L.rooms.find(r => mx > r[2] && mx < r[2] + r[4] && my > r[3] && my < r[3] + r[5]); if (r) dets.push({ id: "d" + Date.now() + R(0, 99), t: tool, x: mx, y: my, r: r[0] }) }
+      dr()
+    }
+    function mdl() {
+      const L = Q.L, d = []; L.rooms.forEach(r => { const k = K(r); parts(r).forEach((p, pi) => { const w = p.x2 - p.x1, h = r[5], hz = w >= h; for (let i = 0; i < p.n; i++)d.push({ id: "a" + r[0] + pi + i, t: k, r: r[0], z: r[7], x: hz ? p.x1 + w * (i + .5) / p.n : p.x1 + w / 2, y: hz ? r[3] + h / 2 : r[3] + h * (i + .5) / p.n }) }) });
+      { // 廊下の感知器が機器収容箱の記号と重ならないよう、廊下の軸方向にずらす
+        const u = Math.round(L.S * .9), B = L.B, r = L.rooms.find(q => q[0] == "rouka"), cs = d.filter(e => e.r == "rouka");
+        if (r && cs.length == 1) {
+          const e = cs[0], hz = r[4] >= r[5], c = hz ? e.x : e.y, bc = hz ? B[0] : B[1], lo = hz ? r[2] : r[3], hi = lo + (hz ? r[4] : r[5]), need = (hz ? 3.2 * u + 8 : 1.6 * u + 8) / L.S;
+          if (Math.abs(c - bc) < need) { let best = null;[-1, 1].forEach(sg => { const v = bc + sg * Math.ceil(need * 2) / 2; if (v < lo + .5 || v > hi - .5) return; const sc = Math.max(v - lo, hi - v); if (!best || sc < best[0]) best = [sc, v] }); if (best) { if (hz) e.x = best[1]; else e.y = best[1] } }
+        }
+      }
+      return d
+    }
+    // 機器収容箱から全感知器を1本の線でつなぐ順序。全体の長さが最短で、線が他の感知器・機器収容箱の上を通らないものを選ぶ(16個まで全探索、超えたら近い順+2-opt)
+    function pathOrder(dz, all, B) {
+      const n = dz.length; if (n < 2) return dz.slice();
+      const nd = [{ id: "B", x: B[0], y: B[1] }, ...dz], oth = [{ id: "B", x: B[0], y: B[1], th: .9 }, ...all.map(e => ({ id: e.id, x: e.x, y: e.y, th: .7 }))];
+      const sd = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1; let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy)) };
+      const C = nd.map((a, i) => nd.map((b, j) => { if (i == j) return 0; let c = Math.hypot(a.x - b.x, a.y - b.y); oth.forEach(o => { if (o.id != a.id && o.id != b.id && sd(o, a, b) < o.th) c += 50 }); return c }));
+      if (n <= 16) {
+        const full = (1 << n) - 1, dp = new Float64Array((full + 1) * n).fill(Infinity), par = new Int8Array((full + 1) * n).fill(-1);
+        for (let i = 0; i < n; i++)dp[(1 << i) * n + i] = C[0][i + 1];
+        for (let m = 1; m <= full; m++)for (let l = 0; l < n; l++) { if (!(m >> l & 1)) continue; const cur = dp[m * n + l]; if (cur == Infinity) continue; for (let x = 0; x < n; x++) { if (m >> x & 1) continue; const nm = m | 1 << x, v = cur + C[l + 1][x + 1]; if (v < dp[nm * n + x] - 1e-12) { dp[nm * n + x] = v; par[nm * n + x] = l } } }
+        let bl = 0; for (let l = 1; l < n; l++)if (dp[full * n + l] < dp[full * n + bl] - 1e-12) bl = l;
+        const out = []; let m = full, l = bl; while (l >= 0) { out.push(dz[l]); const pl = par[m * n + l]; m &= ~(1 << l); l = pl } return out.reverse();
+      }
+      const left = dz.slice(), ord = []; let pos = B; while (left.length) { left.sort((a, b) => Math.hypot(a.x - pos[0], a.y - pos[1]) - Math.hypot(b.x - pos[0], b.y - pos[1])); const q = left.shift(); ord.push(q); pos = [q.x, q.y] }
+      const P = i => i < 0 ? B : [ord[i].x, ord[i].y], D2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); for (let g = 0, imp = true; imp && g < 100; g++) { imp = false; for (let i = 0; i < ord.length - 1; i++)for (let j = i + 1; j < ord.length; j++) { const a = P(i - 1), b = P(i), c = P(j), e = j + 1 < ord.length ? P(j + 1) : null, bf = D2(a, b) + (e ? D2(c, e) : 0), af = D2(a, c) + (e ? D2(b, e) : 0); if (af < bf - 1e-9) { const sg = ord.slice(i, j + 1).reverse(); ord.splice(i, j - i + 1, ...sg); imp = true } } }
+      return ord
+    }
+    const segHit = (a, b, d, B) => { const sd = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1; let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy)) }; let c = 0; if (sd({ x: B[0], y: B[1] }, a, b) < .9) c++; d.forEach(o => { if (o.id != a.id && o.id != b.id && sd(o, a, b) < .7) c++ }); return c };
+    function build(d) {
+      const L = Q.L, w = []; let bm2 = false;[...new Set(L.rooms.map(r => r[7]))].forEach(z => {
+        let left = d.filter(e => e.z == z), pos = L.B; const ord = pathOrder(left, d, L.B);
+        const n = ord.length; if (!n) return;
+        if (!bx(z)) { let cur = "B"; ord.forEach(o => { w.push([cur, o.id, 2]); cur = o.id }); ord[n - 1].om = 1 }
+        else { bm2 = true; if (n >= 4) { let kj = 1, bp = null; for (let k = 1; k <= n - 3; k++) { const pn = segHit(ord[n - 1], ord[k], d, L.B), ln = Math.hypot(ord[n - 1].x - ord[k].x, ord[n - 1].y - ord[k].y); if (bp == null || pn < bp[0] || (pn == bp[0] && ln < bp[1] - 1e-9 && pn > 0)) { bp = [pn, ln]; kj = k } if (pn == 0) break } w.push(["B", ord[0].id, 4]); for (let i = 0; i < n - 1; i++)w.push([ord[i].id, ord[i + 1].id, i < kj ? 4 : 2]); w.push([ord[n - 1].id, ord[kj].id, 2]) } else { let cur = "B"; ord.forEach(o => { w.push([cur, o.id, 4]); cur = o.id }) } }
+      }); return { d, w, bom: bm2 }
+    }
+    function ans() { return build(mdl()) }
+    function grade() {
+      const m = [], L = Q.L;
+      L.rooms.forEach(r => {
+        const A = acc(r), ds = dets.filter(d => d.r == r[0]);
+        if (!A.length) { if (ds.length) m.push(["ng", `${r[1]}は感知器不要です。`]); return }
+        const k = ds.length && A.includes(ds[0].t) ? ds[0].t : K(r), ps = parts(r, k), need = ps.reduce((a, p) => a + p.n, 0);
+        const ok = ds.length == need && ps.every((p, i) => ds.filter(d => ps.length == 1 || (i == 0 ? d.x < L.beam.x : d.x >= L.beam.x)).length == p.n);
+        m.push([ok ? "ok" : "ng", `${r[1]}:${SY[k].nm} ${ds.length}個(必要${need}個${ps.length > 1 ? "、はりで区画 " + ps.map(p => p.n).join("+") : ""})`]);
+        if (ds.some(d => d.t != k || !A.includes(d.t))) m.push(["ng", `${r[1]}:${A.length > 1 ? "種別をそろえ、" : ""}適応する種別(${A.map(t => SY[t].nm).join("または")})にしてください。`]);
+        for (let i = 0; i < ds.length; i++)for (let j = i + 1; j < ds.length; j++)if (ps.length == 1 && Math.hypot(ds[i].x - ds[j].x, ds[i].y - ds[j].y) < 2) { m.push(["ng", `${r[1]}:感知器が近すぎます(偏在)。`]); i = j = 99 }
+      });
+      L.vents.forEach(v => dets.filter(d => d.r == v[2] && Math.hypot(d.x - v[0], d.y - v[1]) < 1.5).forEach(() => m.push(["ng", "空気吹出口から1.5m未満に感知器があります。"])));
+      [...new Set(L.rooms.map(r => r[7]))].forEach(z => {
+        const Dz = dets.filter(d => zof(d.r) == z); if (!Dz.length) return; const nb = id => wires.filter(w => w[0] == id || w[1] == id).map(w => w[0] == id ? w[1] : w[0]), inZ = id => Dz.some(d => d.id == id);
+        const md = Q.zm[z], ids = Dz.map(d => d.id), inN = id => id == "B" || ids.includes(id); let ok = true, msg = "", bc = 0;
+        if (wires.some(w => (ids.includes(w[0]) && !inN(w[1])) || (ids.includes(w[1]) && !inN(w[0])))) { ok = false; msg = "他の区域の感知器と接続されています(回路は区域ごとに別)" }
+        const E = wires.filter(w => inN(w[0]) && inN(w[1])), adj = {};["B", ...ids].forEach(i => adj[i] = []); E.forEach(w => { adj[w[0]].push(w[1]); adj[w[1]].push(w[0]) });
+        const dg = i => adj[i].length, nn = ids.length + 1, mm = E.length;
+        if (ok) { const vis = new Set(["B"]), q = ["B"]; while (q.length) { const c = q.shift(); adj[c].forEach(x => { if (!vis.has(x)) { vis.add(x); q.push(x) } }) } if (vis.size != nn) { ok = false; msg = "全感知器を通っていません(機器収容箱からつながっていない感知器があります)" } }
+        if (ok) {
+          if (md == "e") { if (mm != nn - 1 || dg("B") != 1 || ids.some(i => dg(i) > 2)) { ok = false; msg = "機器収容箱から全感知器を分岐なしで順に通る1本の回路にしてください(送り配線)" } }
+          else if (mm == nn - 1) { if (dg("B") != 1 || ids.some(i => dg(i) > 2)) { ok = false; msg = "分岐は不可です。機器収容箱から出て全感知器を経由し、機器収容箱へ戻る回路にしてください" } }
+          else if (mm == nn) { if (dg("B") > 2 || ids.some(i => dg(i) > 3)) { ok = false; msg = "分岐が多すぎます。送り配線で機器収容箱へ戻る回路にしてください" } }
+          else { ok = false; msg = "回路の形が合いません(機器収容箱へ戻るには、輪になる配線が1か所必要です)" }
+        }
+        if (ok) { const om = Dz.filter(d => d.om); if (bx(z)) { if (om.length || !bom) { ok = false; msg = "この区域は終端抵抗を機器収容箱内に置きます(機器収容箱にΩを付け、感知器にはΩを付けない)" } } else { const endId = ids.find(i => dg(i) == 1); if (om.length != 1 || om[0].id != endId) { ok = false; msg = "終端抵抗(Ω)は最後の感知器に1個だけ付けてください" } } }
+        m.push([ok ? "ok" : "ng", `警戒区域${zc(z)}の配線:${ok ? "OK" : msg}`]);
+        if (ok) {
+          const exp = new Map(), dg2 = {}; Object.keys(adj).forEach(k => dg2[k] = adj[k].length); const left = E.map((w, i) => i);
+          if (md == "e") E.forEach((w, i) => exp.set(i, 2));
+          else { let ch = true; while (ch) { ch = false; for (const i of left.slice()) { const w = E[i]; if (dg2[w[0]] == 1 || dg2[w[1]] == 1) { exp.set(i, 4); left.splice(left.indexOf(i), 1); dg2[w[0]]--; dg2[w[1]]--; ch = true } } } left.forEach(i => exp.set(i, 2)) }
+          E.forEach((w, i) => { if (w[2] != exp.get(i)) bc++ });
+          m.push([bc ? "ng" : "ok", `警戒区域${zc(z)}の配線芯数:${bc ? bc + "区間が違います。" + (md == "e" ? "終端抵抗を最後の感知器に置くため全区間2芯" : "終端抵抗を機器収容箱内に置く場合、同じ経路で戻る部分は4芯、別の経路で戻る部分(輪)は2芯") : "OK"}`])
+        }
+      })
+      if (bom && ![...new Set(L.rooms.map(r => r[7]))].some(z => bx(z) && dets.some(d => zof(d.r) == z))) m.push(["ng", "機器収容箱内の終端抵抗は不要です(この区域は最後の感知器にΩ)。"]);
+      $("#o").innerHTML = m.map(x => `<div class="${x[0]}">${x[0] == "ok" ? "○" : "×"} ${x[1]}</div>`).join("") + `<div class="card"><b>出題意図</b> ${Q.i}</div><div class="card"><b>今回の注意点</b><br>${Q.n}</div><div class="mu">指定がなければ2芯を主体にします。終端抵抗を最後の感知器に置く場合は全区間2芯、機器収容箱内に置く場合は、同じ経路で戻る部分が4芯、別の経路で戻る部分(輪)が2芯です。施行規則に芯数の規定はありません。</div>`
+    }
+    /* ② */
+    const RL = { L: 1, C: 7, A: 1, PL: 1, B: 2 }; let Z;
+    const PB = [{ F: 3, a: [380, 450, 850], lk: -1, vw: 2, cls: 1, i: "主要な出入口から内部全体を見通せる階は、600㎡を超えても1000㎡以下なら1つの警戒区域にできることを使う。", n: "3階は850㎡>600㎡だが、主要な出入口から内部全体を見通せるため1000㎡以下まで1区域にできる(令21条2項2号ただし書)。1・2階は階ごとに別区域、階段室は別区域。全4区域で共通線は1本(1本につき7警戒区域以下、規則24条1号ヘ)。3階建のため一斉鳴動。" },
+    { F: 4, a: [300, 320, 340, 360], lk: -1, cls: 2, i: "P型2級と1級の違い(2級は応答線・電話線がなく、表示灯線は2本)を、本数の数え方で確かめる。", n: "P型2級は、2級発信機に応答線・電話線がないため、IV=回線線+共通線+表示灯線2本、HIV=地区音響線2本(一斉)。各階1区域+階段室の全5区域。" },
+    { F: 7, a: [400, 420, 380, 410, 400, 390, 350], lk: -1, rf: 1, cls: 1, i: "5階以上でも延べ面積が3000㎡以下なら一斉鳴動。あわせて、RF(階段室だけの階)は機器収容箱がなく、回線線+共通線だけになる点を使う。", n: "7階建でも延べ2750㎡で3000㎡以下のため一斉鳴動(規則24条5号ハ)。全8区域は7を超えるため共通線2本で、上の階の区域②〜⑧を1本にまとめ、1階にだけ2本目を使う。RFは階段室の感知器だけで機器収容箱がなく、IV=回線線+共通線の2本・HIV0本。" },
+    { F: 5, a: [700, 650, 590, 580, 570], lk: -1, cls: 1, i: "地階を除く5階以上かつ延べ3000㎡超は区分鳴動(ベル線は階数分+ベル共通線1本)。600㎡を超える階は2区域に分ける。", n: "1・2階は600㎡超で各2区域。地階を除く5階以上かつ延べ3090㎡>3000㎡のため区分鳴動(規則24条5号ハ)。全8区域は7を超えるため共通線2本。区分鳴動のHIVは、階数分の地区音響線+ベル共通線1本。" },
+    { F: 5, a: [900, 800, 300, 300, 900], lk: -1, cls: 1, ky: 1, eq: 1, i: "発信機・表示灯を屋内消火栓設備と兼用にすると表示灯線がHIVになる。共通線を同数に分ける条件の読み取り方も確認する。", n: "1・2・5階は600㎡超で各2区域、3・4階は各1区域、階段室1区域の全9区域。延べ3200㎡のため区分鳴動。屋内消火栓設備との兼用のため表示灯線はHIV(応答・電話の2本はIV)。共通線は2本で、警戒区域数を同数(5区域ずつ)に分ける。" },
+    { F: 4, a: [220, 260, 480, 430], lk: 0, cls: 1, i: "2つの階にわたる警戒区域は、面積が合計500㎡以下なら認められる(令21条2項1号ただし書・規則23条1項)。この問題では、2つの階が居室内の階段で結ばれている設定で出題する。", n: "1階220㎡+2階260㎡=480㎡≦500㎡なので、二の階にわたる1つの警戒区域にできる(令21条2項1号ただし書・規則23条1項)。条文の要件は「500㎡以下で二の階にわたること」で、居室内階段で結ばれている点は問題の設定。3・4階は各1区域、階段室1区域。4階建のため一斉鳴動。" },
+    { F: 4, a: [300, 320, 340, 360], lk: -1, cls: 1, ev: 30, i: "階段室とEV昇降路などのたて穴区画は、水平距離50m以下なら同じ警戒区域にできる(運用)。ここでは30mなので1区域。", n: "階段室とEV昇降路の水平距離が30m(≦50m)なので、同じ警戒区域にできる。各階1区域+たて穴区画1区域の全5区域。たて穴区画の50m以下の扱いは運用で、令・規則の条文には明記がない。" },
+    { F: 4, a: [300, 320, 340, 360], lk: -1, cls: 1, ev: 70, i: "たて穴区画の水平距離が50mを超えると別の警戒区域になる(運用)。ここでは70mなので階段室とEV昇降路で2区域。", n: "階段室とEV昇降路の水平距離が70m(>50m)なので、別の警戒区域にする。各階1区域+階段室+EV昇降路の全6区域。回線線は区域の数だけ必要。たて穴区画の50m以下の扱いは運用で、令・規則の条文には明記がない。" },
+    { F: 5, a: [620, 580, 420, 410, 950], lk: -1, vw: 4, cls: 1, ev: 50, i: "取り違えやすい境目を集めた問題:①620㎡の1階は600㎡超なので2区域 ②見通しのよい5階は950㎡でも1区域 ③5階建でも延べ2980㎡は3000㎡以下なので一斉鳴動 ④階段室とEV昇降路の水平距離がちょうど50mは『50m以下』で同じ区域 ⑤全7区域は7以下なので共通線は1本。", n: "1階は620㎡で600㎡を超えるため2区域(310㎡ずつ)。2〜4階は各1区域。5階は950㎡だが主要な出入口から内部全体を見通せるため、1000㎡以下の1区域にできる(令21条2項2号ただし書)。階段室とEV昇降路は水平距離50m(50m以下)なので同じ区域(運用)。全7区域で、共通線は1本で足りる。延べ2980㎡は3000㎡以下のため、5階建でも一斉鳴動(規則24条5号ハ)。IVは受信機〜1F=回線7+共通1+応答1+電話1+表示灯2=12本、以降10・9・8・7本。HIVはベル2本(一斉)で各行2本。" },
+    { F: 6, a: [210, 280, 590, 620, 570, 740], lk: 0, cls: 1, ev: 60, i: "取り違えやすい点を集めた問題:①1・2階は合計490㎡≦500㎡なので二の階にわたる1区域 ②600㎡超の4階・6階は2区域 ③延べ3010㎡は3000㎡をわずかに超え5階以上なので区分鳴動(HIVは階数分のベル線+ベル共通線1本) ④階段室とEV昇降路の水平距離60mは50m超で別の区域 ⑤全9区域で共通線2本。上の階が8区域の2F〜3Fの行も2本、7区域の3F〜4Fの行は1本。", n: "1階210㎡+2階280㎡=490㎡≦500㎡なので、二の階にわたる1区域にできる(令21条2項1号ただし書・規則23条1項)。3階590㎡は1区域、4階620㎡と6階740㎡は600㎡超で各2区域、5階570㎡は1区域。階段室とEV昇降路は水平距離60m(>50m)なので別の区域(運用)。全9区域で7を超えるため共通線は2本。延べ3010㎡>3000㎡で地階を除く6階建のため区分鳴動(規則24条5号ハ)。HIV=階数分のベル線+ベル共通線1本。各行は、受信機〜1F:IV15・HIV7、1F〜2F:IV15・HIV6、2F〜3F:IV14・HIV5、3F〜4F:IV12・HIV4、4F〜5F:IV10・HIV3、5F〜6F:IV9・HIV2。共通線は、上の階の区域数が8の2F〜3Fの行までは2本、7区域の3F〜4Fの行から1本になる。" }];
+    function wf(j) {
+      const U = Z.U, F = Z.F, rr = Z.rf && j == F, us = U.filter(u => rr ? u.f < 0 : (u.f >= j || u.f < 0)), n = new Set(us.map(u => u.g)).size, C = Math.ceil(n / Z.cap), box = !rr, fl = F - j;
+      return { n, C, box, fl, iv: n + C + (box ? (Z.cls == 1 ? 2 : 0) + (Z.ky ? 0 : 2) : 0), hv: box ? (Z.kb ? fl + 1 : 2) + (Z.ky ? 2 : 0) : 0 }
+    }
+    const wlab = j => j == 0 ? "受信機〜1F" : j == Z.F ? Z.F + "F〜RF" : j + "F〜" + (j + 1) + "F";
+
+    T.b = i => {
+      FM = false; if (typeof i == "number") ib = i; const p = ib >= 0 ? PB[ib] : null, F = p ? p.F : R(3, 6), a = p ? p.a.slice() : []; let lk = p ? p.lk : -1;
+      if (!p) { for (let k = 0; k < F; k++)a.push(Math.random() < .3 ? R(65, 100) * 10 : R(18, 58) * 10); if (Math.random() < .6) { lk = R(0, F - 2); a[lk] = R(15, 24) * 10; a[lk + 1] = R(10, 24) * 10 } }
+      const U = []; a.forEach((v, i) => { if (v > 600 && !(p && p.vw === i)) { U.push({ f: i, t: "A", a: v / 2, g: "f" + i + "A" }); U.push({ f: i, t: "B", a: v / 2, g: "f" + i + "B" }) } else U.push({ f: i, t: "", a: v, g: i == lk || i == lk + 1 ? "LK" : "f" + i }) }); U.push({ f: -1, t: "階段", a: 0, g: "st" }); const evd = p ? p.ev : (Math.random() < .25 ? P([20, 40, 60, 80]) : undefined); if (evd != null) U.push({ f: -1, t: "EV昇降路", a: 0, g: evd <= 50 ? "st" : "ev" });
+      Z = { ev: evd, i: p ? p.i : "ランダム出題:階の面積・見通し・階段室とEVの距離・鳴動方式・共通線の本数などがいろいろ変わります。", vw: p ? p.vw : undefined, F, a, lk, U, v: U.map((u, i) => 0), kb: F >= 5 && a.reduce((x, y) => x + y, 0) > 3000, tot: a.reduce((x, y) => x + y, 0), n: p ? p.n : "階ごとの面積(600㎡・500㎡の境目)、鳴動方式(5階以上かつ3000㎡超のみ区分)、共通線の本数(7区域以下)に注意しましょう。" }; Z.N = new Set(U.map(u => u.g)).size; Z.cls = p ? p.cls : (Z.N <= 5 && Math.random() < .5 ? 2 : 1); Z.ky = p ? !!p.ky : Math.random() < .3; Z.rf = p ? !!p.rf : Math.random() < .2; Z.eq = p ? !!p.eq : (Z.N > 7 && Math.random() < .3); Z.cm = Math.ceil(Z.N / 7); Z.cap = Z.eq ? Math.ceil(Z.N / Z.cm) : 7;
+      $("#m").innerHTML = menu(ib, PB.length) + `<div class="card"><b>問題${ib >= 0 ? ib + 1 : "(ランダム)"}</b><br>${F}階建の事務所(延べ面積${Z.tot}㎡、階段室を除く)。${Z.vw != null ? `<b>${Z.vw + 1}階は主要な出入口から内部全体を見通すことができる。</b>` : ""}${Z.ev != null ? `階段室とエレベーター昇降路(たて穴区画)の水平距離は<b>${Z.ev}m</b>。たて穴区画は別図で警戒し、その感知器回路は幹線で最上部まで引く。` : "階段室は別図で、1つの警戒区域とする(階段室の感知器回路は幹線で最上部まで引く)。"}各階は1階から順に数え、居室の長辺は50m以下。${lk >= 0 ? `<b>${lk + 1}階と${lk + 2}階は居室内の階段で結ばれている</b>(階段室とは別)。` : ""}<br><b>&lt;条件&gt;</b> 1. 地区音響装置の鳴動方式は<b>法令上必要な方式</b>とする(下の欄で選択)。 2. ${Z.ky ? "発信機及び表示灯は屋内消火栓設備と兼用とし、表示灯線は耐熱電線(HIV)、そのほかはIVを使用する。" : "発信機は他の消防用設備等の起動装置と兼用でない(電線はIV、地区音響線のみ耐熱電線HIV)。"} 3. ${Z.eq ? "共通線は必要な本数を使用し、<b>それぞれの共通線に接続する警戒区域の数は同一</b>とし、不必要に上の階まで使用しない。" : "共通線は最少の本数とし、不必要に上の階まで使用しない。"} 4. P型${Z.cls}級受信機を1階に設置する。${Z.rf ? " 5. 最上階の上のRF(塔屋)には階段室の感知器だけがあり、機器収容箱はない。" : ""}<br><b>①警戒区域の番号を設定し、②各区間のIV・HIVの本数を答えよ。</b></div>
+ <svg id="sy" viewBox="0 0 600 ${F * 56 + 30}" role="img"><title>系統図</title></svg><div class="card" id="zs"></div>
+ <div class="card"><b>電線本数</b> <span class="row">鳴動方式 <select id="kbs"><option value="">選択</option><option value="1">区分鳴動</option><option value="0">一斉鳴動</option></select></span><table id="wt"></table></div><div class="row"><button id="g">判定</button><button id="x">次の問題</button></div><div class="card" id="o"></div>`;
+      $("#zs").innerHTML = U.map((u, i) => `<div class="row">${lbl(u)} <select data-i="${i}"><option value="0">区域を選択</option>${U.map((_, k) => `<option value="${k + 1}">${k + 1}</option>`).join("")}</select></div>`).join("");
+      $("#zs").onchange = e => { Z.v[+e.target.dataset.i] = +e.target.value; zy() };
+      let t = ""; for (let j = 0; j < F + (Z.rf ? 1 : 0); j++)t += `<tr><td>${wlab(j)}</td><td>IV<input type="number" data-j="${j}" data-k="iv" min="0"> 本 HIV<input type="number" data-j="${j}" data-k="hv" min="0"> 本</td></tr>`; $("#wt").innerHTML = t;
+      $("#x").onclick = () => T.b(ib >= 0 ? (ib + 1) % PB.length : -1); $("#g").onclick = gb; $("#m").onclick = e => { const b = e.target.closest("button[data-p]"); if (b) T.b(+b.dataset.p) }; zy()
+    }
+    const evm = () => Z.ev != null ? `。たて穴区画(階段室とEV昇降路)の水平距離${Z.ev}m→${Z.ev <= 50 ? "50m以下なので同じ警戒区域" : "50mを超えるので別の警戒区域"}(運用。令・規則の条文には明記なし)` : "";
+    function lbl(u) { return u.f < 0 ? (u.t == "EV昇降路" ? "EV昇降路" : "階段室") : `${u.f + 1}F 居室${u.t ? " " + u.t : ""} ${u.a}㎡` }
+    function zy() {
+      let s = ""; const F = Z.F, H = F * 56; Z.U.map((u, i) => [u, i]).filter(q => q[0].f < 0).forEach((q, k, ar) => { const u = q[0], x = ar.length > 1 ? (k ? 508 : 424) : 430, w = ar.length > 1 ? 74 : 90; s += `<rect x="${x}" y="10" width="${w}" height="${H}" fill="var(--rm)" stroke="var(--tx)"/><text x="${x + w / 2}" y="${H / 2 + 10}" font-size="12" text-anchor="middle" fill="var(--tx)">${u.t == "EV昇降路" ? "EV昇降路" : "階段室"}</text><text x="${x + w / 2}" y="${H / 2 + 28}" font-size="12" text-anchor="middle" fill="var(--ok)">${zn(q[1])}</text>` });
+      for (let i = F - 1; i >= 0; i--) { const y = 10 + (F - 1 - i) * 56, us = Z.U.filter(u => u.f == i), w = us.length == 2 ? 150 : 300; us.forEach((u, k) => { const x = 110 + k * 150; s += `<rect x="${x}" y="${y}" width="${w - 4}" height="50" fill="none" stroke="var(--tx)"/><text x="${x + w / 2 - 2}" y="${y + 22}" font-size="12" text-anchor="middle" fill="var(--tx)">${i + 1}F ${u.t} ${u.a}㎡</text><text x="${x + w / 2 - 2}" y="${y + 40}" font-size="12" text-anchor="middle" fill="var(--ok)">${zn(Z.U.indexOf(u))}</text>` }); s += `<text x="30" y="${y + 30}" font-size="13" fill="var(--mu)">${i + 1}F</text>` }
+      s += `<rect x="520" y="${H - 46}" width="0" height="0"/><rect x="60" y="${H - 46}" width="44" height="40" fill="#FCEBEB" stroke="#A32D2D"/><text x="82" y="${H - 26}" font-size="11" text-anchor="middle" fill="#791F1F" dominant-baseline="central">受信機</text>`; $("#sy").innerHTML = s
+    }
+    function zn(i) { return Z.v[i] ? "区域" + Z.v[i] : "区域未設定" }
+    function gb() {
+      const U = Z.U, m = []; let okz = Z.v.every(x => x > 0); for (let i = 0; i < U.length && okz; i++)for (let j = i + 1; j < U.length; j++)if ((Z.v[i] == Z.v[j]) != (U[i].g == U[j].g)) { okz = false; break }
+      const grp = [...new Set(U.map(u => u.g))].length;
+      m.push([okz, okz ? `区域設定OK(全${grp}区域)${evm()}` : `区域設定NG。階ごとに分け、階段室は別、600㎡超の階は2分割(ただし主要な出入口から見通せる階は1000㎡以下まで1区域、令21条2項2号)。${Z.lk >= 0 ? `${Z.lk + 1}F・${Z.lk + 2}Fは合計${Z.a[Z.lk] + Z.a[Z.lk + 1]}㎡≦500㎡なので、二の階にわたる1つの警戒区域にできる(令21条2項1号ただし書・規則23条1項)。` : ""}${evm()}`]);
+      const ks = $("#kbs").value; m.push([ks !== "" && (+ks == 1) == Z.kb, `鳴動方式:${Z.kb ? "区分鳴動" : "一斉鳴動"}(区分鳴動は地階を除く5階以上かつ延べ3000㎡超のときのみ。規則24条5号ハ)${ks === "" ? " ※未選択" : ""}`]);
+      for (let j = 0; j < Z.F + (Z.rf ? 1 : 0); j++) {
+        const w = wf(j), e = k => $(`#wt input[data-j="${j}"][data-k="${k}"]`), a1 = e("iv"), a2 = e("hv"), o1 = a1.value !== "" && +a1.value == w.iv, o2 = a2.value !== "" && +a2.value == w.hv;
+        m.push([o1 && o2, `${wlab(j)}:${o1 && o2 ? "IV" + w.iv + "本・HIV" + w.hv + "本 OK" : "正解 IV" + w.iv + "本(回線" + w.n + "+共通" + w.C + (w.box ? (Z.cls == 1 ? "+応答1+電話1" : "") + (Z.ky ? "" : "+表示灯2") : "") + ")、HIV" + w.hv + "本(" + (w.box ? (Z.kb ? "地区音響" + w.fl + "+ベル共通1" : "ベル2") + (Z.ky ? "+表示灯2" : "") : "機器収容箱なし") + ")"}`])
+      }
+      $("#o").innerHTML = m.map(x => `<div class="${x[0] ? "ok" : "ng"}">${x[0] ? "○" : "×"} ${x[1]}</div>`).join("") + `<div class="card"><b>出題意図</b> ${Z.i}</div><div class="card"><b>配線本数のルール</b><br>IV=回線線(その階以上の警戒区域数)+共通線(7区域につき1本、上の階の区域からまとめる)+[1級のみ]応答線1+電話線1+[兼用でなければ]表示灯線2。HIV=地区音響線(一斉:2本、区分:階数+ベル共通1)+[兼用なら]表示灯線2。機器収容箱のない階(RF)は回線線と共通線だけ。</div><div class="card"><b>今回の注意点</b><br>${Z.n}</div><div class="mu">共通線:全${Z.N}区域÷7区域以下/本で${Z.cm}本${Z.eq ? "、各共通線の区域数は同数(" + Z.cap + "区域)" : "、上の階の区域から順に共通線にまとめる"}。</div>`
+    }
+
+    const hTxt = L => { const hr = L.rooms.filter(r => r[9]); return hr.length ? `天井の高さは、${hr.map(r => r[1]).join("・")}が${hr[0][9]}m、それ以外の部分は${Q.h2}m` : `天井の高さは、事務室の部分は${Q.h1}m、その他の部分は${Q.h2}m` };
+    const stN = L => L.rooms.some(r => r[1] == "階段") ? "階段・EV・PSは別の階の機器で警戒し、この階では感知器を置かない。" : "";
+    const HB_HTML = "\n    <div class=\"occ-intro\">施行規則(2026年6月26日時点)・施行令(2025年10月1日時点)の原文と照合した早見資料です。規則第23条の数値・条文は原文と一致することを確認済みです。</div>\n    <div class=\"dk-toc\" id=\"dkToc\"><button type=\"button\" data-dk-bk=\"dk-bk-1\">1 取付面の高さ</button><button type=\"button\" data-dk-bk=\"dk-bk-2\">2 熱感知器の感知面積</button><button type=\"button\" data-dk-bk=\"dk-bk-3\">3 煙感知器の感知面積</button><button type=\"button\" data-dk-bk=\"dk-bk-4\">4 廊下・階段</button><button type=\"button\" data-dk-bk=\"dk-bk-5\">5 感知区域</button><button type=\"button\" data-dk-bk=\"dk-bk-6\">6 取付位置</button><button type=\"button\" data-dk-bk=\"dk-bk-7\">7 場所指定（5・6項）</button><button type=\"button\" data-dk-bk=\"dk-bk-8\">8 設置しない部分</button><button type=\"button\" data-dk-bk=\"dk-bk-9\">9 分布型・炎ほか</button><button type=\"button\" data-dk-bk=\"dk-bk-10\">10 環境別 別表1</button><button type=\"button\" data-dk-bk=\"dk-bk-11\">11 環境別 別表2</button><button type=\"button\" data-dk-bk=\"dk-bk-12\">12 規則別表との関係</button><button type=\"button\" data-dk-bk=\"dk-bk-13\">13 このアプリとの対応</button></div>\n\n\n  <div class=\"card\" id=\"dk-bk-1\">\n    <h2>取付面の高さ別 設置可能な感知器（規則23条4項2号）</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>取付面の高さ</th><th>設置できる感知器の種別</th></tr>\n      <tr><td class=\"h\">4m未満</td><td>差動式スポット型／差動式分布型／補償式スポット型／定温式／イオン化式スポット型／光電式スポット型（すべての種別）</td></tr>\n      <tr><td class=\"h\">4m以上8m未満</td><td>差動式スポット型／差動式分布型／補償式スポット型／定温式（特種・1種）／イオン化式・光電式スポット型（1種・2種）</td></tr>\n      <tr><td class=\"h\">8m以上15m未満</td><td>差動式分布型／イオン化式・光電式スポット型（1種・2種）</td></tr>\n      <tr><td class=\"h\">15m以上20m未満</td><td>イオン化式スポット型1種／光電式スポット型1種</td></tr>\n      <tr><td class=\"h\">20m以上</td><td>原則、炎感知器のみ（規則23条5項5号）</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※規則の表(4m未満)は「定温式」「差動式分布型」と種別を限定していませんが、定温式2種・差動式分布型3種は消火設備と連動する場合に限り使用できるとされています（平成3年消防予第240号 別表の備考。通知であり、規則本文の条文ではありません）。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-2\">\n    <h2>スポット型熱感知器の感知面積（規則23条4項3号ロ）</h2>\n    <div class=\"table-title\">4m未満</div>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>感知器</th><th>種別</th><th>耐火構造</th><th>その他の構造</th></tr>\n      <tr><td class=\"h\">差動式スポット型</td><td>1種</td><td>90㎡</td><td>50㎡</td></tr>\n      <tr><td class=\"h\">差動式スポット型</td><td>2種</td><td>70㎡</td><td>40㎡</td></tr>\n      <tr><td class=\"h\">補償式スポット型</td><td>1種</td><td>90㎡</td><td>50㎡</td></tr>\n      <tr><td class=\"h\">補償式スポット型</td><td>2種</td><td>70㎡</td><td>40㎡</td></tr>\n      <tr><td class=\"h\">定温式スポット型</td><td>特種</td><td>70㎡</td><td>40㎡</td></tr>\n      <tr><td class=\"h\">定温式スポット型</td><td>1種</td><td>60㎡</td><td>30㎡</td></tr>\n      <tr><td class=\"h\">定温式スポット型</td><td>2種</td><td>20㎡</td><td>15㎡</td></tr>\n    </table>\n    </div>\n    <div class=\"table-title\">4m以上8m未満</div>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>感知器</th><th>種別</th><th>耐火構造</th><th>その他の構造</th></tr>\n      <tr><td class=\"h\">差動式スポット型</td><td>1種</td><td>45㎡</td><td>30㎡</td></tr>\n      <tr><td class=\"h\">差動式スポット型</td><td>2種</td><td>35㎡</td><td>25㎡</td></tr>\n      <tr><td class=\"h\">補償式スポット型</td><td>1種</td><td>45㎡</td><td>30㎡</td></tr>\n      <tr><td class=\"h\">補償式スポット型</td><td>2種</td><td>35㎡</td><td>25㎡</td></tr>\n      <tr><td class=\"h\">定温式スポット型</td><td>特種</td><td>35㎡</td><td>25㎡</td></tr>\n      <tr><td class=\"h\">定温式スポット型</td><td>1種</td><td>30㎡</td><td>15㎡</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※4m以上8m未満では定温式スポット型2種は表に無し（設置不可）。8m以上15m未満は熱感知器では差動式分布型のみが設置可能です（設置基準は下の「差動式分布型・感知線型・分離型・炎感知器」のカードを参照）。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-3\">\n    <h2>煙感知器の感知面積（規則23条4項7号ホ）</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>取付面の高さ</th><th>1種・2種</th><th>3種</th></tr>\n      <tr><td class=\"h\">4m未満</td><td>150㎡</td><td>50㎡</td></tr>\n      <tr><td class=\"h\">4m以上20m未満</td><td>75㎡</td><td>設置不可</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※煙感知器3種は、取付面高さ4m未満の一般室にのみ使用可。15m以上では1種のみ設置可（取付面高さの表を参照）。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-4\">\n    <h2>廊下・通路／階段・傾斜路の設置間隔（規則23条4項7号ヘ）</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>設置場所</th><th>1種・2種</th><th>3種</th></tr>\n      <tr><td class=\"h\">廊下・通路</td><td>歩行距離 30mごとに1個以上</td><td>歩行距離 20mごとに1個以上</td></tr>\n      <tr><td class=\"h\">階段・傾斜路</td><td>垂直距離 15mごとに1個以上</td><td>垂直距離 10mごとに1個以上</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※特定一階段等防火対象物の階段・傾斜路は、1種・2種を垂直距離7.5mごとに設置。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-5\">\n    <h2>感知区域の区画（はり等の深さ）</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>設ける感知器</th><th>感知区域を分ける、はり等の突出寸法</th></tr>\n      <tr><td class=\"h\">差動式スポット型・定温式スポット型・補償式スポット型など</td><td>0.4m以上突出</td></tr>\n      <tr><td class=\"h\">差動式分布型・煙感知器</td><td>0.6m以上突出</td></tr>\n    </table>\n    </div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-6\">\n    <h2>取付位置に関する基本数値</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>項目</th><th>基準</th></tr>\n      <tr><td class=\"h\">熱系スポット型感知器の下端</td><td>取付面の下方 0.3m以内</td></tr>\n      <tr><td class=\"h\">煙感知器の下端</td><td>取付面の下方 0.6m以内</td></tr>\n      <tr><td class=\"h\">換気口等の吹出し口からの離隔</td><td>1.5m以上（差動式分布型・光電式分離型・炎感知器を除く）</td></tr>\n      <tr><td class=\"h\">スポット型感知器の傾斜角度</td><td>45度以上傾斜させない（炎感知器を除く）</td></tr>\n      <tr><td class=\"h\">定温式の公称作動温度</td><td>正常時最高周囲温度より20℃以上高いもの（正常時の最高周囲温度が公称作動温度より20℃以上低い場所に設ける）</td></tr>\n      <tr><td class=\"h\">煙感知器（光電式分離型を除く）の離隔</td><td>壁又ははりから0.6m以上離す</td></tr>\n      <tr><td class=\"h\">煙感知器の設置位置</td><td>天井が低い居室・狭い居室は入口付近、天井付近に吸気口のある居室は吸気口付近に設ける</td></tr>\n      <tr><td class=\"h\">感知器を設ける場所</td><td>点検その他の維持管理ができる場所に設ける</td></tr>\n    </table>\n    </div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-7\">\n    <h2>場所を指定して設ける感知器（規則23条5項・6項）</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>場所</th><th>設ける感知器</th><th>根拠・対象</th></tr>\n      <tr><td class=\"h\">階段・傾斜路</td><td>煙感知器</td><td>5項1号</td></tr>\n      <tr><td class=\"h\">廊下・通路</td><td>煙感知器又は熱煙複合式スポット型</td><td>5項2号（令別表第一(1)〜(6)項、(9)項、(12)項、(15)項、(16)項イ、(16の2)項、(16の3)項の部分）</td></tr>\n      <tr><td class=\"h\">エレベーター昇降路・リネンシュート・パイプダクト等</td><td>煙感知器</td><td>5項3号</td></tr>\n      <tr><td class=\"h\">遊興のための設備・物品を客に利用させる個室（カラオケボックス等）</td><td>煙感知器又は熱煙複合式スポット型</td><td>5項3号の2（(二)項ニ。(16)項イ・(16の2)項・(16の3)項は(二)項ニの用途部分に限る）</td></tr>\n      <tr><td class=\"h\">天井等の高さ15m以上20m未満</td><td>煙感知器又は炎感知器</td><td>5項4号</td></tr>\n      <tr><td class=\"h\">天井等の高さ20m以上</td><td>炎感知器</td><td>5項5号</td></tr>\n      <tr><td class=\"h\">上記以外の地階・無窓階・11階以上</td><td>煙感知器、熱煙複合式スポット型又は炎感知器</td><td>5項6号（(1)〜(4)項、(5)項イ、(6)項、(9)項イ、(15)項、(16)項イ、(16の2)項、(16の3)項の部分）</td></tr>\n      <tr><td class=\"h\">5項6号の場所で、環境状態により煙・熱煙複合・炎のいずれも設けられない場所</td><td>別表第一の二の三で場所の区分に応じ適応するとされる感知器</td><td>6項1号</td></tr>\n      <tr><td class=\"h\">上記以外の地階・無窓階・11階以上</td><td>差動式・補償式（1種・2種）、定温式（特種・1種、公称作動温度75℃以下）、イオン化式・光電式（1〜3種）、炎感知器のいずれか</td><td>6項2号</td></tr>\n      <tr><td class=\"h\">上記以外の場所（廊下・便所等を除く）</td><td>その使用場所に適応する感知器</td><td>6項3号</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※熱煙複合式スポット型は、階段・傾斜路・エレベーター昇降路等（5項1号・3号）には使えません。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-8\">\n    <h2>感知器を設置しない部分（規則23条4項1号・令21条2項3号）</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>場所</th><th>内容</th></tr>\n      <tr><td class=\"h\">取付け面の高さが20m以上の場所</td><td>炎感知器を除く感知器は設置できません（炎感知器を使用）</td></tr>\n      <tr><td class=\"h\">上屋その他外部の気流が流通する場所</td><td>感知器によっては火災の発生を有効に感知できないもの。運用上、外気に面する部分から5m未満の範囲を目安にする消防本部があります</td></tr>\n      <tr><td class=\"h\">天井裏で天井と上階の床との間の距離が0.5m未満の場所</td><td>設置不要</td></tr>\n      <tr><td class=\"h\">特定主要構造部を耐火構造とした建築物の天井裏</td><td>天井裏に設けないことができます（令21条2項3号ただし書）</td></tr>\n      <tr><td class=\"h\">便所・浴室等</td><td>規則本文に直接の規定はなく、各消防本部の運用基準によります</td></tr>\n    </table>\n    </div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-9\">\n    <h2>差動式分布型・感知線型・分離型・炎感知器の設置基準</h2>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>感知器</th><th>主な基準（規則23条4項）</th></tr>\n      <tr><td class=\"h\">差動式分布型（空気管式）</td><td>露出部分は感知区域ごとに20m以上／取付け面の下方0.3m以内／感知区域の取付け面の各辺から1.5m以内、相対する空気管の間隔は耐火9m以下・その他6m以下／1つの検出部に接続する空気管は100m以下／検出部は5度以上傾斜させない</td></tr>\n      <tr><td class=\"h\">差動式分布型（熱電対式）</td><td>床面積72㎡（耐火88㎡）以下は熱電対部4個以上、超える場合は4個に18㎡（耐火22㎡）増すごとに1個加算／1つの検出部に接続する熱電対部は20以下／下方0.3m以内／検出部は5度以上傾斜させない</td></tr>\n      <tr><td class=\"h\">差動式分布型（熱半導体式）</td><td>8m未満：1種 耐火65㎡・その他40㎡、2種 耐火36㎡・その他23㎡／8m以上15m未満：1種 耐火50㎡・その他30㎡。感知区域の床面積が表の面積の2倍以下は感熱部2個以上（8m未満で表の面積以下なら1個）、2倍を超える場合は2個に表の面積増すごとに1個加算／1つの検出器に接続する感熱部は2以上15以下</td></tr>\n      <tr><td class=\"h\">定温式感知線型</td><td>下方0.3m以内／取付け面の各部分から感知器までの水平距離：特種・1種は3m（耐火4.5m）以下、2種は1m（耐火3m）以下</td></tr>\n      <tr><td class=\"h\">光電式分離型</td><td>受光面が日光を受けない／光軸が並行する壁から0.6m以上／送光部・受光部は背部の壁から1m以内／天井等の高さ20m未満（15m以上は1種）／光軸の高さは天井等の高さの80%以上／光軸の長さは公称監視距離の範囲内／壁で区画された区域ごとに、各部分から光軸までの水平距離7m以下</td></tr>\n      <tr><td class=\"h\">炎感知器</td><td>天井等又は壁に設ける／床面から高さ1.2mまでの空間（監視空間）の各部分から公称監視距離の範囲内／障害物等で感知を妨げない／日光を受けない位置（遮光板等で感知障害を防ぐ場合を除く）</td></tr>\n      <tr><td class=\"h\">熱煙複合式スポット型</td><td>有する種別ごとの感知面積のうち最も大きいものを1個あたりの感知面積とする（廊下・通路は歩行距離基準、階段・傾斜路には使えない）</td></tr>\n    </table>\n    </div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-10\">\n    <h2>環境状態別の適応感知器：別表第1（平成3年消防予第240号）</h2>\n    <p class=\"hint\">規則23条4項1号ニ(イ)〜(ト)・ホ(ハ)に掲げる場所（煙感知器・炎感知器等が設けられない環境）に設ける感知器の選択基準です（○適応、×不適応）。1種/2種または特種/1種の順に表示しています。</p>\n    <div class=\"scroll-x\">\n    <table class=\"wide\">\n      <tr><th>環境状態</th><th>具体例</th><th>差動式スポット 1種/2種</th><th>差動式分布 1種/2種</th><th>補償式スポット 1種/2種</th><th>定温式 特種/1種</th><th>熱アナログ式</th><th>炎</th></tr>\n      <tr><td class=\"h\">じんあい、微粉等が多量に滞留する場所</td><td>ごみ集積所、荷捌所、塗装室、紡績・製材・石材等の加工場等</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○</td><td>○</td></tr>\n      <tr><td class=\"h\">水蒸気が多量に滞留する場所</td><td>蒸気洗浄室、脱衣室、湯沸室、消毒室等</td><td>○/○</td><td>×/○</td><td>×/○</td><td>○/○</td><td>○</td><td>×</td></tr>\n      <tr><td class=\"h\">腐食性ガスが発生するおそれのある場所</td><td>メッキ工場、バッテリー室、汚水処理場等</td><td>×/×</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○</td><td>×</td></tr>\n      <tr><td class=\"h\">厨房その他正常時において煙が滞留する場所</td><td>厨房室、調理室、溶接作業所等</td><td>×/×</td><td>×/×</td><td>×/×</td><td>○/○</td><td>○</td><td>×</td></tr>\n      <tr><td class=\"h\">著しく高温となる場所</td><td>乾燥室、殺菌室、ボイラー室、鋳造場、映写室、スタジオ等</td><td>×/×</td><td>×/×</td><td>×/×</td><td>○/○</td><td>○</td><td>×</td></tr>\n      <tr><td class=\"h\">排気ガスが多量に滞留する場所</td><td>駐車場、車庫、荷物取扱所、車路、自家発電室、トラックヤード、エンジンテスト室等</td><td>○/○</td><td>○/○</td><td>○/○</td><td>×/×</td><td>○</td><td>○</td></tr>\n      <tr><td class=\"h\">煙が多量に流入するおそれのある場所</td><td>配膳室、厨房の前室、厨房内にある食品庫、ダムウェーター、厨房周辺の廊下及び通路、食堂等</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○</td><td>×</td></tr>\n      <tr><td class=\"h\">結露が発生する場所</td><td>スレート又は鉄板で葺いた屋根の倉庫・工場、パッケージ型冷却機専用の収納室、密閉された地下倉庫、冷凍室の周辺等</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○/○</td><td>○</td><td>×</td></tr>\n      <tr><td class=\"h\">火を使用する設備で火炎が露出するものが設けられている場所</td><td>ガラス工場、キューポラのある場所、溶接作業所、厨房、鋳造所、鍛造所等</td><td>×/×</td><td>×/×</td><td>×/×</td><td>○/○</td><td>○</td><td>×</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※主な備考：差動式分布型・補償式スポット型は急激な温度変化を伴わない場所に限る（水蒸気の場所）／差動式分布型は検出部へのじんあい・水蒸気・腐食性ガスの侵入防止措置を講じる／差動式スポット型・補償式スポット型・定温式・熱アナログ式は、水蒸気・結露の場所では防水型、腐食性ガスの場所では耐酸型・耐アルカリ型を使用／定温式を設ける場合は特種が望ましい（じんあい等）／厨房周辺の廊下・通路・食堂では定温式を使用しない／規則23条5項6号の対象用途の地階等で炎感知器が求められる場所（じんあい・排気ガス）でも、炎感知器による監視が著しく困難な場合等は令32条を適用して適応熱感知器を設置できる。</div>\n    <div class=\"legend\">※定温式2種・差動式分布型3種は消火設備と連動する場合に限り使用できます。差動式・補償式・煙式（蓄積機能なし）の1種は感度が良く、非火災報の面では2種より不利です。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-11\">\n    <h2>環境状態別の適応感知器：別表第2（平成3年消防予第240号）</h2>\n    <p class=\"hint\">規則23条5項各号又は6項2号・3号の場所のうち、下記の環境状態で非火災報や感知の遅れのおそれがあるときの選択基準です（5項各号の場所は適応する煙感知器又は炎感知器、6項2号・3号の場所は適応する熱感知器又は煙感知器を設ける）。※は、煙感知器を設ける場合に蓄積機能付きの感知器回路とすることを示します。</p>\n    <div class=\"scroll-x\">\n    <table class=\"wide\">\n      <tr><th>環境状態</th><th>具体例</th><th>適応する熱感知器</th><th>適応する煙感知器</th><th>炎</th></tr>\n      <tr><td class=\"h\">喫煙による煙が滞留するような換気の悪い場所</td><td>会議室、応接室、休憩室、控室、楽屋、娯楽室、喫茶室、飲食室、待合室、キャバレー等の客室、集会場、宴会場等</td><td>差動式スポット型・差動式分布型・補償式スポット型</td><td>光電式スポット型※・光電アナログ式スポット型※・光電式分離型・光電アナログ式分離型</td><td>―</td></tr>\n      <tr><td class=\"h\">就寝施設として使用する場所</td><td>ホテルの客室、宿泊室、仮眠室等</td><td>―</td><td>イオン化式スポット型※・光電式スポット型※・イオン化アナログ式※・光電アナログ式スポット型※・光電式分離型・光電アナログ式分離型</td><td>―</td></tr>\n      <tr><td class=\"h\">煙以外の微粒子が浮遊している場所</td><td>廊下、通路等</td><td>―</td><td>イオン化式・光電式スポット型※、アナログ式スポット型※、光電式分離型、光電アナログ式分離型</td><td>○</td></tr>\n      <tr><td class=\"h\">風の影響を受けやすい場所</td><td>ロビー、礼拝堂、観覧場、塔屋にある機械室等</td><td>差動式分布型</td><td>光電式スポット型※・光電アナログ式スポット型※・光電式分離型・光電アナログ式分離型</td><td>○</td></tr>\n      <tr><td class=\"h\">煙が長い距離を移動して感知器に到達する場所</td><td>階段、傾斜路、エレベータ昇降路等</td><td>―</td><td>光電式スポット型・光電アナログ式スポット型（いずれも蓄積機能なし）、光電式分離型、光電アナログ式分離型</td><td>―</td></tr>\n      <tr><td class=\"h\">燻焼火災となるおそれのある場所</td><td>電話機械室、通信機室、電算機室、機械制御室等</td><td>―</td><td>光電式スポット型・光電アナログ式スポット型・光電式分離型・光電アナログ式分離型</td><td>―</td></tr>\n      <tr><td class=\"h\">大空間でかつ天井が高いこと等により熱及び煙が拡散する場所</td><td>体育館、航空機の格納庫、高天井の倉庫・工場、観覧席上部等で感知器取付け高さが8m以上の場所</td><td>差動式分布型</td><td>光電式分離型・光電アナログ式分離型</td><td>○</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">※光電式分離型は正常時に煙等の発生がある場合で、かつ空間が狭い場所には適応しません。大空間の場合、差動式分布型又は光電式分離型2種は15m未満、光電式分離型1種は20m未満の天井高さで設置します。複合式感知器・多信号感知器は、その有する種別のいずれもが適応であることが必要です。</div>\n    <div class=\"legend\">※表は各消防本部の審査基準に掲載されている形式に基づく整理です。取扱いは所轄消防本部の運用基準で確認してください。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-12\">\n    <h2>規則別表第一の二の三(法令)との関係（規則23条6項1号）</h2>\n    <div class=\"legend\">地階・無窓階・11階以上の部分((一)〜(四)項、(五)項イ、(六)項、(九)項イ、(十五)項、(十六)項イ、(十六の二)項、(十六の三)項)のうち、環境状態により煙感知器・熱煙複合式・炎感知器が設けられない場所に設ける感知器の、法令上の適応表です(規則の原文から作成)。</div>\n    <div class=\"scroll-x\">\n    <table>\n      <tr><th>設置場所の区分</th><th>差動式スポット型</th><th>差動式分布型</th><th>定温式 特種/1種</th><th>補償式スポット型</th></tr>\n      <tr><td class=\"h\">腐食性ガスが発生するおそれのある場所（4項1号ニ(ロ)）</td><td>―</td><td>○</td><td>○</td><td>―</td></tr>\n      <tr><td class=\"h\">厨房その他正常時において煙が滞留する場所（ニ(ハ)）</td><td>―</td><td>―</td><td>○</td><td>―</td></tr>\n      <tr><td class=\"h\">著しく高温となる場所（ニ(ニ)）</td><td>―</td><td>―</td><td>○</td><td>―</td></tr>\n      <tr><td class=\"h\">煙が多量に流入するおそれのある場所（ニ(ヘ)）</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>\n      <tr><td class=\"h\">結露が発生する場所（ニ(ト)）</td><td>―</td><td>○</td><td>○</td><td>―</td></tr>\n      <tr><td class=\"h\">水蒸気が多量に滞留する場所（ホ(ロ)）</td><td>―</td><td>○</td><td>○</td><td>―</td></tr>\n    </table>\n    </div>\n    <div class=\"legend\">備考：腐食性ガスの場所の定温式は耐酸型・耐アルカリ型／腐食性ガス・厨房・煙流入・結露・水蒸気の場所の定温式は公称作動温度75度以下／結露・水蒸気の場所の定温式は防水型／水蒸気の場所の差動式分布型は2種に限る。(差動式・分布型・補償式は1種又は2種)</div>\n    <div class=\"table-title\">別表1（通知）との違い</div>\n    <div class=\"legend\">・規則の表は、無窓階等で煙・炎が使えない場所だけの法令上の表です。別表1（通知）は、通常階も含めた選択基準で、適応が広くなっています。<br>・水蒸気・結露の場所：通知は差動式スポット型（防水型）・補償式スポット型も適応としますが、規則の表（無窓階等）は差動式分布型と定温式だけです。<br>・腐食性ガスの場所：通知は補償式スポット型も適応としますが、規則の表は差動式分布型と定温式だけです。<br>・厨房・著しく高温・煙流入の場所は、両者が一致します。<br>・じんあい、排気ガスの場所は規則の表にはありません（これらは炎感知器の場所）。<br>・無窓階等では、法令である規則の表を優先してください。</div>\n  </div>\n\n  <div class=\"card\" id=\"dk-bk-13\">\n    <h2>このアプリの問題との対応（整合性の確認結果）</h2>\n    <div class=\"legend\">・取付面の高さ別の表、感知面積、煙感知器の面積、廊下・階段、感知区域（はり0.4m・0.6m）、取付位置（0.3m・0.6m・吹出口1.5m・45度）：規則第23条の原文と一致を確認し、製図・間違い探しの判定に使っています。<br>・湯沸室（水蒸気）：通常階は定温式（防水）。差動式スポット型の防水型も通知上は適応ですが、本アプリの「熱 差動式」の記号は非防水型のため不可としています。無窓階等では規則の表により、差動式分布型（2種）と定温式（防水型）だけです。<br>・就寝施設（ホテルの客室・宿泊室・仮眠室等）：別表2（通知）により煙感知器（蓄積機能付き）。製図・間違い探しの問題8で扱います。<br>・電算機室（燻焼火災のおそれ）：別表2（通知）により煙感知器のみ。<br>・天井高8m以上15m未満：熱スポット型は使えません（規則の表）。本アプリでは差動式分布型の記号がないため、煙（光電式）を選ぶ問題にしています。<br>・便所・浴室などに感知器を置かない扱い、階段室とEV昇降路などの「たて穴区画」の水平距離50m以下は、規則・令の条文にはなく、運用に基づきます。<br>・蓄積機能、差動式分布型、熱アナログ式などは図記号がなく、問題には出しません。</div>\n  </div>\n";
+    T.h = () => { FM = false; $("#m").innerHTML = `<div class="hb">${HB_HTML}</div>`; $("#m").onclick = e => { const b = e.target.closest("[data-dk-bk]"); if (b) { const el = document.getElementById(b.dataset.dkBk); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }) } } };
+    $("#infoBtn").onclick = () => { $("#infoOv").hidden = false }; $("#infoX").onclick = () => { $("#infoOv").hidden = true }; $("#infoOv").onclick = e => { if (e.target.id == "infoOv") $("#infoOv").hidden = true }; document.addEventListener("keydown", e => { if (e.key == "Escape") $("#infoOv").hidden = true });
+    /* ===== ③ 系統図 穴埋め ===== */
+    const menu2 = (cur, mx, rd) => `<div class="row">${Array.from({ length: mx }, (_, i) => `<button data-q="${i}" class="${!rd && cur == i ? "on" : ""}">問題${i + 1}</button>`).join("")}<button data-q="-1" class="${rd ? "on" : ""}">ランダム</button></div>`;
+    let ig = 0, GB = [], rdG = false; const rndK = (n, cur) => { if (n < 2) return 0; let k; do k = R(0, n - 1); while (k == cur); return k };
+    const zl = (f, no, det, om) => ({ f, no, det, om }), Z8 = [[["d2", 5], ["t1", 1]], [["t1", 1], ["d2", 4], ["s2", 1]], [["t1", 1], ["d2", 5]], [["s2", 1], ["d2", 3], ["s2", 1]], [["t1", 1], ["d2", 4]], [["s2", 1], ["d2", 4]], [["t1", 1], ["d2", 5]]], CN = "①②③④⑤⑥⑦⑧";
+    const z7 = () => Z8.map((d, i) => zl(i, CN[i], d, "e"));
+    const GS = [
+      {
+        t: "P型2級・4階建", i: "P型2級と1級の違い(2級は応答線・電話線がない)に絞って、本数の数え方を確認する。", cls: 2, ky: 0, kb: 0, F: 4, zs: [zl(0, "①", [["t1", 1], ["d2", 4], ["s2", 1]], "b"), zl(1, "②", [["s2", 2], ["d2", 3]], "b"), zl(2, "③", [["s2", 1], ["d2", 4]], "b"), zl(3, "④", [["s2", 1], ["d2", 6]], "b")], st: { no: "⑤", f: 3 }, hint: [3],
+        cond: "P型2級受信機を1階に設置。地区音響装置は一斉鳴動、発信機は他の消防用設備等の起動装置と兼用でない(電線はIV、地区音響線のみ耐熱電線HIV)。階段室⑤は4階の機器収容箱で警戒する。4階の行は例として記入済み。",
+        ex: [{ q: "P型2級の系統図で、IVに含まれない線は?", o: ["応答線・電話線", "表示灯線", "共通線"], a: 0, x: "応答線・電話線は1級発信機の線です。2級発信機には応答・電話がないため、2級のIVは回線線+共通線+表示灯線2本(HIVは地区音響線2本)になります。" }],
+        n: "2級は応答線・電話線がない。1級受信機には1級発信機、2級受信機には2級発信機を接続する(規則24条8号の2ホ)。"
+      },
+      {
+        t: "P型1級・8警戒区域(RFに階段)", i: "共通線は1本につき7警戒区域以下。上の階の区域をまとめて1本にし、1階の行だけ2本になること、RF(階段室だけ)の行の本数を確認する。", cls: 1, ky: 0, kb: 0, F: 7, rfRow: 1, rfName: "RF", zs: z7(), st: { no: "⑧", f: -1 }, hint: [7, 6, 5],
+        cond: "P型1級受信機を1階に設置。地区音響装置は一斉鳴動、発信機は兼用でない。階段室⑧の感知器はRFにだけあり、RFに機器収容箱はない。共通線は最少の本数で、不必要に上の階まで使わない。RF・7F・6Fの行は記入済み。",
+        ex: [{ q: "共通線C1に接続する警戒区域は?", o: ["①のみ", "①〜④", "①〜⑦"], a: 0, x: "8区域は共通線2本が必要(1本につき7区域以下)。上の階の区域②〜⑧の7区域をC2にまとめれば、C1は①だけで足り、C1は1階のみの配線で済みます。C2を階段⑧だけ、C1を①〜⑦にすると、C1が7階まで必要になり2〜7階の共通線が無駄になります。" }],
+        n: "RFの行は階段室の回路線+共通線だけ(IV2本・HIV0本)。上の階の行ほど共通線が1本になる。"
+      },
+      {
+        t: "区分鳴動・発信機兼用(7階建)", i: "区分鳴動のHIV(ベル線は階数分+ベル共通線1本)と、発信機・表示灯が兼用のとき表示灯線がHIVになる点を確認する。", cls: 1, ky: 1, kb: 1, F: 7, rfRow: 1, rfName: "RF", zs: z7(), st: { no: "⑧", f: -1 }, hint: [7, 6, 5],
+        cond: "P型1級受信機を1階に設置。地区音響装置は区分鳴動(階ごとに鳴動)、発信機・表示灯は屋内消火栓設備と兼用で、表示灯線は耐熱電線HIV(応答線・電話線はIV)。RF・7F・6Fの行は記入済み。",
+        ex: [{ q: "区分鳴動のベル線は、7階建で何本必要か(ベル共通線を除く)。", a: 7, x: "区分鳴動では、受信機から地区音響装置へ階ごとにベル線(B1〜B7)を1本ずつ引きます。" }, { q: "ベル共通線(BC)は何本か。", a: 1, x: "ベル共通線は地区音響装置の数による制限がなく、1本で全ての地区音響装置と接続できます。" }],
+        n: "区分鳴動のHIV=階数分のベル線+ベル共通線1本。兼用なら表示灯線2本もHIV(IVは回線線+共通線+応答線+電話線)。区分鳴動は地階を除く5階以上かつ延べ3000㎡超のとき(規則24条5号ハ)。"
+      },
+      {
+        t: "1つの階に警戒区域が複数ある場合(1級・4階建7区域)", i: "同じ階に警戒区域が複数あるとき、回線線は階ではなく『その階以上の警戒区域の数』で数える(共通線は7区域以下なら1本)。", cls: 1, ky: 0, kb: 0, F: 4, zs: [zl(0, "①", [["t1", 1], ["d2", 4]], "e"), zl(0, "②", [["d2", 5], ["s2", 1]], "e"), zl(1, "③", [["t1", 1], ["d2", 3]], "e"), zl(1, "④", [["s2", 1], ["d2", 4]], "e"), zl(2, "⑤", [["t1", 1], ["d2", 3]], "e"), zl(3, "⑥", [["d2", 5]], "e")], st: { no: "⑦", f: 3 }, hint: [3],
+        cond: "P型1級受信機を1階に設置。地区音響装置は一斉鳴動、発信機は兼用でない。1階と2階には警戒区域がそれぞれ2つある。階段室⑦は4階の機器収容箱で警戒する。4階の行は記入済み。",
+        ex: [{ q: "共通線は全体で何本必要か。", a: 1, x: "全7区域(階段室を含む)で、共通線は1本につき7警戒区域以下なので1本で足ります。" }, { q: "受信機〜1階の行で、回線線は何本か。", a: 7, x: "回線線は警戒区域の数だけ必要です。受信機〜1階の行は全7区域分の7本です。" }],
+        n: "1階の行は7区域、2階以上の行は上の階の区域数(5・3・2)で回線線を数える。応答線・電話線は1本ずつ、表示灯線は2本(IV)、HIVは地区音響線2本(一斉)。"
+      },
+      {
+        t: "P型2級・小屋裏(過去問型)", i: "回路の末端に回路試験器を置く小屋裏の回路(上がる線・戻る線とも2本)と、2級のIV・HIVの内訳(HIV=地区音響装置の線)を確認する。", cls: 2, ky: 0, kb: 0, F: 2, top: "attic", zs: [zl(0, "①", [["t1", 1], ["d2", 9], ["s2", 1]], "b"), zl(1, "②", [["d2", 4], ["t1", 1], ["s2", 5]], "b"), zl(1, "③", [["d2", 10]], "b")], attic: { no: "③", det: [["d2", 10]] },
+        cond: "P型2級受信機を1階に設置。機器収容箱に発信機・表示灯・地区音響装置を収容。小屋裏③の感知器回路の末端は、2階の回路試験器(押しボタン)に接続する。配線は必要最小限の本数で、他の消防用設備等との連動はない。",
+        ex: [{ q: "系統図中のHIVはどの機器に接続されているか。", o: ["発信機", "表示灯", "地区音響装置"], a: 2, x: "耐熱電線(HIV)は地区音響装置(ベル)の線です。連動がなく発信機・表示灯は兼用でないので、表示灯線は一般のIVです。" }, { q: "小屋裏の感知器回路の末端に接続する機器は?", o: ["終端抵抗(Ω)", "回路試験器", "発信機"], a: 1, x: "条件のとおり、小屋裏回路の末端は2階の回路試験器に接続します。回路試験器(押しボタン)は回路の末端に設ける機器です(規則24条1号イ)。" }, { q: "小屋裏の感知器回路は、機器収容箱から小屋裏へ上がる配線と、小屋裏から回路試験器へ戻る配線でできている。それぞれ何本か。", a: 2, x: "機器収容箱から出て小屋裏の感知器を経由し、別の経路で2階の回路試験器に至る回路なので、どちらも2本です。①②の回路は、終端抵抗を機器収容箱内に置いて同じ経路で戻るため4本です。" }],
+        n: "回路試験器を回路の末端にした小屋裏の回路は、上がる線・戻る線とも2本。IV・HIVの本数は2級の規則(応答・電話なし)で数える(IV=回線線+共通線+表示灯線、HIV=地区音響線)。"
+      },
+      {
+        t: "区分鳴動・1つの階に複数区域(1級・5階建8区域)", i: "同じ階に警戒区域が複数あるときの回線線(その階以上の区域数で数える)、区分鳴動のHIV(階数分のベル線+ベル共通線1本)、8区域なら共通線2本で上の階の行は1本になること、を一度に確かめる。", cls: 1, ky: 0, kb: 1, F: 5, zs: [zl(0, "①", [["t1", 1], ["d2", 4]], "e"), zl(0, "②", [["d2", 5], ["s2", 1]], "e"), zl(1, "③", [["t1", 1], ["d2", 3]], "e"), zl(2, "④", [["s2", 1], ["d2", 4]], "e"), zl(3, "⑤", [["t1", 1], ["d2", 3]], "e"), zl(3, "⑥", [["d2", 5]], "e"), zl(4, "⑦", [["s2", 1], ["d2", 4]], "e")], st: { no: "⑧", f: 4 }, hint: [4],
+        cond: "P型1級受信機を1階に設置。地区音響装置は区分鳴動(階ごとに鳴動)、発信機は兼用でない(電線はIV、地区音響線のみ耐熱電線HIV)。1階と4階には警戒区域がそれぞれ2つある。階段室⑧は5階の機器収容箱で警戒する。共通線は最少の本数で、不必要に上の階まで使わない。5階の行は記入済み。",
+        ex: [{ q: "共通線は全体で何本必要か。", a: 2, x: "全8区域(階段室を含む)で、共通線は1本につき7区域以下なので2本です。受信機〜1階の行だけ2本で、2階以上の行は上の階の区域が7以下なので1本です。" }, { q: "受信機〜1階の行で、HIVは何本か。", a: 6, x: "区分鳴動のHIVは、階数分のベル線(5本)+ベル共通線1本=6本です。" }, { q: "2階〜3階の行で、回線線は何本か。", a: 5, x: "回線線は、その行より上にある警戒区域の数です。④⑤⑥⑦と階段室⑧の5区域なので5本です(4階に2区域あることに注意)。" }],
+        n: "1階の行は全8区域分の回線線(8本)と共通線2本、2階以上の行は上の階の区域数(6・5・4・2)で回線線を数える。1級なので応答線・電話線が各1本、表示灯線2本(IV)。区分鳴動のHIV=階数分のベル線+ベル共通線1本(6・5・4・3・2本)。区分鳴動は地階を除く5階以上かつ延べ3000㎡超のとき(規則24条5号ハ)。"
+      },
+      {
+        t: "一斉鳴動・発信機兼用・RFに階段(1級・7区域)", i: "共通線がちょうど7区域なら1本で足りること、RFの行(階段室だけで機器収容箱なし)の本数、兼用のとき表示灯線がHIVになること、同じ階に複数区域があるときの回線線の数え方を、一度に確かめる。", cls: 1, ky: 1, kb: 0, F: 5, rfRow: 1, rfName: "RF", zs: [zl(0, "①", [["t1", 1], ["d2", 4]], "e"), zl(1, "②", [["s2", 1], ["d2", 4]], "e"), zl(2, "③", [["d2", 5], ["s2", 1]], "e"), zl(2, "④", [["t1", 1], ["d2", 3]], "e"), zl(3, "⑤", [["t1", 1], ["d2", 4]], "e"), zl(4, "⑥", [["s2", 1], ["d2", 3]], "e")], st: { no: "⑦", f: -1 }, hint: [5, 4],
+        cond: "P型1級受信機を1階に設置。地区音響装置は一斉鳴動、発信機・表示灯は屋内消火栓設備と兼用で、表示灯線は耐熱電線HIV(応答線・電話線はIV)。3階には警戒区域が2つある。階段室⑦の感知器はRFにだけあり、RFに機器収容箱はない。共通線は最少の本数で、不必要に上の階まで使わない。RFと5階の行は記入済み。",
+        ex: [{ q: "共通線は全体で何本必要か。", a: 1, x: "全7区域(階段室⑦を含む)で、共通線は1本につき7区域以下なので1本で足ります(8区域になると2本です)。" }, { q: "発信機・表示灯が屋内消火栓設備と兼用のとき、表示灯線はどちらの電線か。", o: ["IV", "HIV"], a: 1, x: "兼用の場合、表示灯線は耐熱電線(HIV)です。応答線・電話線はIVのままです。" }, { q: "2階〜3階の行で、回線線は何本か。", a: 5, x: "回線線は、その行より上にある警戒区域の数です。③④⑤⑥と階段室⑦の5区域なので5本です(3階に2区域あることに注意)。" }],
+        n: "1階の行は全7区域の回線線7本と共通線1本。上の階ほど区域数が減る(6・5・3・2)。3階に2区域あるため、2階〜3階の行の回線線は5本。兼用のため、表示灯線2本はHIV。応答線・電話線の各1本はIV(IV=回線+共通+応答1+電話1)。HIV=地区音響線2本(一斉)+表示灯線2本=4本。RFの行は階段室の回路線+共通線だけ(IV2本・HIV0本)。"
+      }];
+    function gZ(g) { const U = g.zs.map(z => ({ f: z.f, g: z.no })); if (g.st) U.push({ f: -1, g: "st" }); const N = new Set(U.map(u => u.g)).size; return { F: g.F, rf: !!g.rfRow, cls: g.cls, ky: !!g.ky, kb: !!g.kb, U, N, cap: g.eq ? Math.ceil(N / Math.ceil(N / 7)) : 7 } }
+    const wl2 = (g, j) => j == 0 ? "受信機〜1F" : j == g.F ? g.F + "F〜" + g.rfName : j + "F〜" + (j + 1) + "F";
+    function gsvg(g) {
+      const F = g.F, rows = F + ((g.rfRow || g.top) ? 1 : 0), bh = 96, H = rows * bh + 40, yb = i => H - 16 - i * bh, bx = 300; let s = "";
+      const lab = (j, k) => { const b = GB.find(x => x.j == j && x.k == k); return b ? `(${b.l})` : String(wf(j)[k]) };
+      const sl = (x1, y1, x2, y2, c) => { const L2 = Math.hypot(x2 - x1, y2 - y1) || 1; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="1.5"/>` + (c ? slash((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / L2, (y2 - y1) / L2, c) : "") };
+      const chain = (x0, y, dir, items, om, no, st) => {
+        let o = "", x = x0; const c = om == "b" ? 4 : om == "n" ? 0 : 2; items.forEach(([t, n]) => { const x1 = x + dir * 40; o += sl(x, y, x1, y, c) + sym(t, x1 + dir * 10, y, 15); if (n > 1) o += `<text x="${x1 + dir * 31}" y="${y + 5}" font-size="12" text-anchor="middle" fill="${INK}">×${n}</text>`; x = x1 + dir * (n > 1 ? 44 : 24) });
+        if (om == "e") o += `<text x="${x - dir * 12}" y="${y + 22}" font-size="13" text-anchor="middle" fill="${INK}">Ω</text>`;
+        return o + `<circle cx="${x + dir * 16}" cy="${y}" r="11" fill="#fff" stroke="${INK}"/><text x="${x + dir * 16}" y="${y + 1}" font-size="12" text-anchor="middle" dominant-baseline="central" fill="${INK}">${no}</text>` + (st ? `<text x="${x + dir * 16}" y="${y - 17}" font-size="10" text-anchor="middle" fill="${INK}">階段</text>` : "")
+      };
+      const arrow = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = [[x2, y2], [x2 - 9 * Math.cos(a - .4), y2 - 9 * Math.sin(a - .4)], [x2 - 9 * Math.cos(a + .4), y2 - 9 * Math.sin(a + .4)]].map(p => p.join(",")).join(" "); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}"/><polygon points="${h}" fill="${INK}"/>` };
+      for (let i = 0; i < rows; i++) { const y = yb(i); s += `<line x1="14" y1="${y}" x2="590" y2="${y}" stroke="#667085"/><text x="18" y="${y - 4}" font-size="12" fill="#667085">${i < F ? (i + 1) + "F" : (g.rfName || "小屋裏")}</text>` }
+      s += `<line x1="${bx}" y1="${yb(rows - 1) - 62}" x2="${bx}" y2="${yb(0) - 29}" stroke="${INK}" stroke-width="1.5"/>`;
+      for (let i = 0; i < F; i++) {
+        const y = yb(i) - 62; s += sym("B", bx, y, 15);
+        g.zs.filter(z => z.f == i && !(g.attic && z.no == g.attic.no)).forEach((z, k) => { s += chain(bx + (k ? -22 : 22), y, k ? -1 : 1, z.det, z.om, z.no) });
+        if (g.st && g.st.f == i && !g.rfRow) s += chain(bx - 22, y, -1, [["s2", 1]], "e", g.st.no, 1);
+        if (g.top == "attic" && i == F - 1) s += `<rect x="${bx - 199}" y="${y - 9}" width="18" height="18" fill="#fff" stroke="${INK}"/><circle cx="${bx - 190}" cy="${y}" r="5" fill="${INK}"/><text x="${bx - 190}" y="${y + 22}" font-size="9" text-anchor="middle" fill="${INK}">回路試験器</text>`;
+        if (i < F && !(g.hint || []).includes(i) || true) {
+          const yy = yb(i); if (i == 0) { s += `<text x="40" y="${yy - 78}" font-size="13" fill="${INK}">IV1.2×${lab(0, "iv")}</text><text x="40" y="${yy - 62}" font-size="13" fill="${INK}">HIV1.2×${lab(0, "hv")}</text>` + arrow(150, yy - 54, 150, yy - 33) }
+          else s += `<text x="${bx + 30}" y="${yy - 36}" font-size="13" fill="${INK}">IV1.2×${lab(i, "iv")}</text><text x="${bx + 30}" y="${yy - 20}" font-size="13" fill="${INK}">HIV1.2×${lab(i, "hv")}</text>` + arrow(540, yy - 8, bx + 4, yy - 8)
+        }
+      }
+      s += `<rect x="40" y="${yb(0) - 40}" width="60" height="22" fill="#fff" stroke="${INK}"/><line x1="40" y1="${yb(0) - 40}" x2="100" y2="${yb(0) - 18}" stroke="${INK}"/><line x1="40" y1="${yb(0) - 18}" x2="100" y2="${yb(0) - 40}" stroke="${INK}"/><line x1="100" y1="${yb(0) - 29}" x2="${bx}" y2="${yb(0) - 29}" stroke="${INK}"/><text x="70" y="${yb(0) - 6}" font-size="11" text-anchor="middle" fill="${INK}">P型${g.cls}級受信機</text>`;
+      if (g.rfRow) { const y = yb(F) - 62, yy = yb(F); s += chain(bx, y, -1, [["s2", 1]], "e", g.st.no, 1) + `<text x="${bx + 30}" y="${yy - 36}" font-size="13" fill="${INK}">IV1.2×${lab(F, "iv")}</text><text x="${bx + 30}" y="${yy - 20}" font-size="13" fill="${INK}">HIV1.2×${lab(F, "hv")}</text>` + arrow(540, yy - 8, bx + 4, yy - 8) }
+      if (g.top == "attic") { const y = yb(F) - 62, xe = bx - 190, y2 = yb(F - 1) - 62; s += sl(bx, y, bx - 62, y, 2) + sym("d2", bx - 80, y, 15) + `<text x="${bx - 60}" y="${y + 22}" font-size="12" text-anchor="middle" fill="${INK}">×${g.attic.det[0][1]}</text>` + sl(bx - 98, y, xe, y, 2) + `<line x1="${xe}" y1="${y}" x2="${xe}" y2="${y2 - 9}" stroke="${INK}" stroke-width="1.5"/><circle cx="${bx - 80}" cy="${y - 24}" r="11" fill="#fff" stroke="${INK}"/><text x="${bx - 80}" y="${y - 23}" font-size="12" text-anchor="middle" dominant-baseline="central" fill="${INK}">${g.attic.no}</text>` }
+      return { svg: s, H }
+    }
+    T.c = i => {
+      if (typeof i == "number") { rdG = i < 0; ig = i < 0 ? rndK(GS.length, ig) : i } FM = false; const g = GS[ig]; Z = gZ(g); const F = g.F, rows = F + (g.rfRow ? 1 : 0);
+      GB = []; for (let j = rows - 1; j >= 0; j--) { if ((g.hint || []).includes(j)) continue; GB.push({ j, k: "iv" }, { j, k: "hv" }) } GB.forEach((b, n) => b.l = "abcdefghijklmnopqrstuvwxyz"[n]);
+      const v = gsvg(g);
+      $("#m").innerHTML = menu2(ig, GS.length, rdG) + `<div class="card"><b>問題${rdG ? "(ランダム)" : ig + 1}</b>(穴埋め)<br>${g.cond}<br><b>図の( )に当てはまる本数を入力してください。</b>${(g.ex || []).length ? "下の質問にも答えてください。" : ""}</div><svg id="gv" viewBox="0 0 600 ${v.H}" role="img"><title>系統図</title>${v.svg}</svg><div class="card"><div class="row" id="gi">${GB.map(b => `<span>(${b.l})<input type="number" data-r="${b.j}${b.k}" min="0"></span>`).join(" ")}</div></div>${(g.ex || []).map((q, i) => `<div class="card row">(${"アイウ"[i]}) ${q.q} ${q.o ? `<select data-x="${i}"><option value="">選択</option>${q.o.map((o, k) => `<option value="${k}">${o}</option>`).join("")}</select>` : `<input type="number" data-x="${i}" min="0">`}</div>`).join("")}<div class="row"><button id="g">判定</button><button id="x">次の問題</button></div><div class="card" id="o"></div>`;
+      $("#x").onclick = () => T.c(rdG ? -1 : (ig + 1) % GS.length); $("#g").onclick = jg; $("#m").onclick = e => { const b = e.target.closest("button[data-q]"); if (b) T.c(+b.dataset.q) }
+    }
+    function jg() {
+      const g = GS[ig], m = []; Z = gZ(g);
+      GB.forEach(b => { const w = wf(b.j), el = $(`#gi input[data-r="${b.j}${b.k}"]`), ok = el.value !== "" && +el.value == w[b.k]; m.push([ok, `(${b.l}) ${wl2(g, b.j)}の${b.k == "iv" ? "IV" : "HIV"}:${ok ? "OK" : "正解 " + w[b.k] + "本"}`]) });
+      (g.ex || []).forEach((q, i) => { const el = $(`[data-x="${i}"]`), ok = el.value !== "" && +el.value == q.a; m.push([ok, `(${"アイウ"[i]}) ${ok ? "OK" : "正解 " + (q.o ? q.o[q.a] : q.a + "本")}。${q.x}`]) });
+      const rows = g.F + (g.rfRow ? 1 : 0), ex = []; for (let j = rows - 1; j >= 0; j--) { const w = wf(j); ex.push(`${wl2(g, j)}:IV=回線${w.n}+共通${w.C}${w.box ? (g.cls == 1 ? "+応答1+電話1" : "") + (g.ky ? "" : "+表示灯2") : ""}=${w.iv}本、HIV=${w.box ? (g.kb ? "地区音響" + w.fl + "+ベル共通1" : "ベル2") + (g.ky ? "+表示灯2" : "") : "0(機器収容箱なし)"}=${w.hv}本`) }
+      $("#o").innerHTML = m.map(x => `<div class="${x[0] ? "ok" : "ng"}">${x[0] ? "○" : "×"} ${x[1]}</div>`).join("") + `<div class="card"><b>出題テーマ</b> ${g.t}<br><b>出題意図</b> ${g.i}</div><div class="card"><b>解説(各行の内訳)</b><br>${ex.join("<br>")}<br><br><b>ポイント</b> ${g.n}</div>`
+    }
+    /* ===== ④ 平面図 間違い探し ===== */
+    const why = (id, v, r) => r && r[10] ? "就寝施設(ホテルの客室・宿泊室・仮眠室等)は煙感知器(蓄積機能付き)にする(別表第2・平成3年消防予第240号。規則本文ではなく通知)。" : id == "banq" ? "天井高8mの室は熱スポット型が使えず、煙感知器(光電式)等にする(規則23条4項2号の表:8m以上15m未満)。" : WH[id] || (Q.mado ? "無窓階の居室は煙感知器等を設ける(規則23条5項6号)。" : "");
+    const WH = { yuwa: "湯沸室は水蒸気が多量に滞留するため煙感知器は設けられない(規則23条4項1号ニ(イ))。熱は定温式(防水)を使う(無窓階等では規則23条6項1号・別表第一の二の三により、定温式は防水型・公称作動温度75度以下)。", rouka: "廊下には煙感知器を設ける(規則23条5項2号)。" };
+    const FP = [
+      { l: 0, f: 1, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "e" }, dm: [["type", "yuwa", "d2"], ["type", "rouka", "d2"], ["put", "benjo"], ["del", "jimu"]], wm: [["core", 1, 4]], i: "基本の誤りを見抜く:湯沸室は定温式・廊下は煙、便所に置かない、個数の不足、終端抵抗を最後の感知器に置く回路の芯数(2芯)。" },
+      { l: 1, f: 0, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "e" }, dm: [["del", "jimu"], ["vent", "koui"]], wm: [["omMove", 1], ["core", 6, 4]], i: "非耐火は感知面積が小さい。耐火の表で数えて個数が足りなくなっていないかを見抜く(あわせて、吹出口・終端抵抗の位置・芯数)。" },
+      { l: 1, f: 1, h1: 2.8, h2: 2.8, ok: "s2", bd: 0, mado: 1, zm: { 1: "e" }, dm: [["type", "soko", "d2"], ["type", "yuwa", "s2"]], wm: [["omDrop", 1], ["core", 1, 4]], i: "無窓階の居室は煙感知器、湯沸室は熱(定温式)。無窓階の条件を見落としていないかを見抜く(あわせて、終端抵抗の記入漏れ・芯数)。" },
+      { l: 0, f: 1, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "b" }, dm: [], wm: [["core", 0, 2], ["core", 3, 4], ["omDrop", 1]], i: "終端抵抗を機器収容箱内に置く回路の誤りを見抜く:機器収容箱から出る同じ経路の部分は4芯、別経路の輪は2芯、機器収容箱にΩを記入する。図では、戻りの線を別に描かず、4芯の区間が行きと戻りを兼ねる(最後の感知器からは、輪の2芯で途中の感知器につなぐ)。" },
+      { l: 2, f: 0, h1: 3.6, h2: 2.8, ok: "d2", bd: .4, mado: 0, zm: { 1: "e", 2: "e" }, dm: [["delSide", "jimuA"], ["put", "kaidan"]], wm: [["omDrop", 2]], i: "熱感知器は0.4m以上のはりで感知区域が分かれ、区画ごとに必要数がある。あわせて、階段室に置かない・終端抵抗の記入漏れを見抜く。" },
+      { l: 2, f: 1, h1: 4.2, h2: 2.8, ok: "s2", bd: .4, mado: 0, zm: { 1: "e", 2: "e" }, dm: [["add", "jimuA"], ["type", "rouka", "d2"], ["del", "soko2"]], wm: [["unwire", 1]], i: "煙感知器は0.6m以上のはりで区画される(0.4mでは区画されない)。天井高4m以上は75㎡。個数の過不足、廊下は煙、未配線を見抜く。" },
+      { l: 3, f: 1, h1: 3.6, h2: 2.8, ok: "d2", bd: 0, mado: 0, zm: { 1: "e" }, dm: [["del", "jimu2"], ["type", "rouka", "d2"], ["put", "kaidan"]], wm: [["omMove", 1], ["core", 4, 4]], i: "見通しのよい階は600㎡を超えても1警戒区域。その上で、個数・廊下は煙・階段室に置かない・終端抵抗の位置・芯数を見抜く。" },
+      { l: 4, f: 1, h1: 3.8, h2: 3.8, ok: "d2", bd: 0, mado: 0, law: 1, zm: { 1: "e" }, dm: [["type", "kyakuB", "d2"], ["type", "banq", "d2"], ["put", "kaidan"]], wm: [["core", 2, 4]], i: "就寝施設(客室)は煙感知器、天井高8mの宴会場は煙(熱スポットは不可)。階段室に置かない。ホテルの階の読み取り方を練習する。" },
+      { l: 3, f: 0, h1: 4.2, h2: 2.8, ok: "s2", bd: 0, mado: 1, zm: { 1: "e" }, dm: [["type", "yuwa", "s2"], ["del", "jimu1"], ["type", "soko", "d2"], ["put", "evps"]], wm: [["omMove", 1]], i: "取り違えやすい点を重ねた問題:無窓階の居室は煙(倉庫が熱になっていないか)、湯沸室は熱(煙になっていないか)、事務室だけ天井4.2mなので煙は75㎡(個数不足)、EV・PSに置かない、終端抵抗は最後の感知器。煙の感知面積に非耐火の表は使わない。" },
+      { l: 2, f: 1, h1: 3.6, h2: 2.8, ok: "s2", bd: .6, mado: 0, zm: { 1: "e", 2: "b" }, dm: [["delSide", "jimuA"], ["type", "rouka", "d2"], ["put", "psev"]], wm: [["cross"], ["core", 12, 4]], i: "取り違えやすい点を重ねた問題:煙感知器でも0.6m以上のはりで感知区域が分かれる(右側の不足)、廊下は煙、PS・EVに置かない、区域をまたぐ配線、終端抵抗を機器収容箱内に置く区域⑪の芯数(別の経路で戻る輪は2芯)。" }];
+    const eareas = e => e.areas || [{ c: e.p, r: e.r }];
+    function mkFind(p) {
+      Q = { L: LAY[p.l], f: !!p.f, h1: p.h1, h2: p.h2, ok: p.ok, bd: p.bd, mado: !!p.mado, zm: p.zm, n: p.n, law: !!p.law }; const L = Q.L; S = L.S; U = Math.round(S * .9);
+      const rm = id => L.rooms.find(r => r[0] == id), E = [], d = mdl(), hh = HH, ctr = r => [r[2] + r[4] / 2, r[3] + r[5] / 2], nd = (r, t) => parts(r, t).reduce((a, q) => a + q.n, 0);
+      p.dm.forEach(([k, id, v]) => {
+        const r = rm(id), ds = d.filter(e => e.r == id);
+        if (k == "type") { const c = K(r); ds.forEach(e => e.t = v); E.push({ p: [ds[0].x, ds[0].y], r: 1.8, areas: ds.map(e => ({ c: [e.x, e.y], r: 1.8 })), t: r[1] + "の感知器の種別", m: `${SY[v].nm}になっている。正しくは${SY[c].nm}。${why(id, v, r)}` }) }
+        else if (k == "put") { const c = ctr(r); d.push({ id: "p" + id, t: "d2", r: id, z: r[7], x: c[0], y: c[1] }); E.push({ p: c, r: 2, t: r[1] + "の感知器", m: id == "benjo" ? "便所には感知器を置かない扱い(運用)。" : "階段室・PS・EVには、この階の機器では感知器を置かない(別の階・別図で警戒する)。" }) }
+        else if (k == "del") { const t = ds[0].t, A = ms(t, hh(r), Q.f), n = nd(r, t); d.splice(d.indexOf(ds[ds.length - 1]), 1); E.push({ p: ctr(r), r: 2.2, areas: [{ rect: [r[2], r[3], r[2] + r[4], r[3] + r[5]] }], t: r[1] + "の感知器の個数", m: `必要${n}個のところ${n - 1}個(${r[4] * r[5]}㎡÷${A}㎡=${(r[4] * r[5] / A).toFixed(2)}→切り上げ${n}個。${t == "s2" ? "" : (Q.f ? "耐火" : "非耐火") + "・"}天井高${hh(r)}m・${SY[t].nm}の感知面積。規則23条4項${t == "s2" ? "7号ホ" : "3号ロ"}の表)。` }) }
+        else if (k == "add") { const t = ds[0].t, n = nd(r, t), pt = [r[2] + r[4] * .2, r[3] + r[5] * .8]; d.push({ id: "x" + id, t, r: id, z: r[7], x: pt[0], y: pt[1] }); E.push({ p: pt, r: 2, areas: [{ rect: [r[2], r[3], r[2] + r[4], r[3] + r[5]] }], t: r[1] + "の感知器の個数", m: `必要最少の${n}個のところ${n + 1}個ある(${r[4] * r[5]}㎡÷${ms(t, hh(r), Q.f)}㎡→${n}個)。` }) }
+        else if (k == "vent") { const vt = L.vents.find(q => q[2] == id), e = ds[0]; e.x = vt[0] + .9; e.y = vt[1] + .7; E.push({ p: [e.x, e.y], r: 1.8, t: r[1] + "の感知器の位置", m: "空気吹出口から1.5m未満に設置されている(規則23条4項8号)。1.5m以上離す。" }) }
+        else if (k == "delSide") { const bxx = L.beam.x, t = ds[0].t, ps = parts(r, t), side = ds.filter(e => e.x >= bxx); d.splice(d.indexOf(side[side.length - 1]), 1); E.push({ p: [(bxx + r[2] + r[4]) / 2, r[3] + r[5] / 2], r: 2.5, areas: [{ rect: [bxx, r[3], r[2] + r[4], r[3] + r[5]] }], t: r[1] + "のはりで区画された右側", m: `深さ${Q.bd}mのはりで感知区域が分かれる(${ds[0].t == "s2" ? "煙感知器は0.6m以上、規則23条4項3号ロ" : "熱感知器は0.4m以上、規則23条4項3号ロ"})。右側(${(r[2] + r[4] - bxx) * r[5]}㎡)は必要${ps[1].n}個のところ${ps[1].n - 1}個。区画ごとに必要数を置く。` }) }
+      });
+      const M = build(d), N = { B: L.B }; M.d.forEach(e => N[e.id] = [e.x, e.y]); const wz = w => M.d.find(e => e.id == (w[0] == "B" ? w[1] : w[0])).z;
+      p.wm.forEach(([k, a, b]) => {
+        if (k == "core") { const w = M.w[a], z = wz(w); w[2] = b; E.push({ p: [(N[w[0]][0] + N[w[1]][0]) / 2, (N[w[0]][1] + N[w[1]][1]) / 2], r: 1.8, t: "配線の芯数", m: Q.zm[z] == "e" ? `${b}芯になっている。終端抵抗を最後の感知器に置く回路は全区間2芯。` : `${b}芯になっている。終端抵抗を機器収容箱内に置く回路では、同じ経路で戻る部分(機器収容箱から出る幹)は4芯、別経路で戻る部分(輪)は2芯。` }) }
+        else if (k == "omMove") {
+          // 途中の感知器にΩを付ける(他の誤りの感知器とは別の感知器を選ぶ)。Ωが付いていない最後の感知器も判定範囲に含める
+          const last = M.d.find(e => e.z == a && e.om), seq = M.w.filter(w => wz(w) == a).map(w => M.d.find(e => e.id == w[1])).filter(Boolean);
+          const near = e => E.some(x => eareas(x).some(ar => !ar.rect && Math.hypot(ar.c[0] - e.x, ar.c[1] - e.y) < ar.r + 1.8)), cand = seq.filter(e => e !== last && !near(e)), f1 = cand.length ? cand[0] : seq[0];
+          const ar = [{ c: [f1.x, f1.y], r: 1.8 }, { c: [last.x, last.y], r: 1.8 }];
+          last.om = false; f1.om = true; E.push({ p: [f1.x, f1.y], r: 1.8, areas: ar, t: "終端抵抗(Ω)の位置", m: `終端抵抗は回路の最後の感知器に付ける。途中の感知器(${rm(f1.r)[1]})に付いていて、最後の感知器(${rm(last.r)[1]})にない。` })
+        }
+        else if (k == "omDrop") { if (Q.zm[a] == "e") { const last = M.d.find(e => e.z == a && e.om); last.om = false; E.push({ p: [last.x, last.y], r: 1.8, t: "終端抵抗(Ω)", m: "回路の最後の感知器に終端抵抗(Ω)がない(規則24条1号イ:回路の末端に終端器等を設ける)。" }) } else { M.bom = false; E.push({ p: [L.B[0] - 1.5, L.B[1]], r: 2.5, t: "終端抵抗(Ω)", m: "終端抵抗を機器収容箱内に置く回路なのに、機器収容箱にΩの記載がない。" }) } }
+        else if (k == "cross") { let bs = null; M.d.filter(e => e.z == 1).forEach(e1 => M.d.filter(e => e.z == 2).forEach(e2 => { const dd = Math.hypot(e1.x - e2.x, e1.y - e2.y); if (!bs || dd < bs[0]) bs = [dd, e1, e2] })); M.w.push([bs[1].id, bs[2].id, 2]); E.push({ p: [(bs[1].x + bs[2].x) / 2, (bs[1].y + bs[2].y) / 2], r: 2, t: "区域をまたぐ配線", m: `警戒区域${zc(1)}と${zc(2)}の回路がつながっている。回路は警戒区域ごとに別にする。` }) }
+        else if (k == "unwire") { const zs = M.w.filter(w => wz(w) == a), w = zs[zs.length - 1], e = M.d.find(x => x.id == (w[1] == "B" ? w[0] : w[1])); M.w.splice(M.w.indexOf(w), 1); E.push({ p: [e.x, e.y], r: 1.8, t: "感知器の配線", m: "この感知器が配線されていない。回路は全ての感知器を通る。" }) }
+      });
+      return { d: M.d, w: M.w, bom: M.bom, errs: E }
+    }
+    const trm = L => [1, 2].filter(z => L.rooms.some(r => r[7] == z)).map(z => `${L.zb ? "区域" + zc(z) + "は" : ""}${Q.zm[z] == "b" ? "終端抵抗(Ω)を機器収容箱内に設置する(機器収容箱から出て各感知器を経由し、機器収容箱に戻る回路。2芯を主体とし、同じ経路で戻る部分は4芯)" : "終端抵抗(Ω)を回路の最後の感知器に設置する(配線は2芯)"}`).join("。");
+    let ic = 0, rdC = false;
+    T.d = i => {
+      if (typeof i == "number") { rdC = i < 0; ic = i < 0 ? rndK(FP.length, ic) : i } const p = FP[ic], M = mkFind(p), L = Q.L; FM = true; FMshow = false; xs = []; dets = M.d; wires = M.w; bom = M.bom; errs = M.errs; tool = ""; sel = null; showAns = false;
+      $("#m").innerHTML = menu2(ic, FP.length, rdC) + `<div class="card"><b>問題${rdC ? "(ランダム)" : ic + 1}:間違い探し</b><br>${L.use ? L.use : "事務所"}${L.fl || (L.zb ? "の3階" : "の1階")}の設備図です。<b>誤りのある箇所をタップして×を付け</b>、「判定」を押してください。誤りは<b>${errs.length}か所</b>です(感知器の種別・個数・位置、配線、終端抵抗、芯数など)。同じ誤りが複数の感知器に及ぶときは、どれか1つに×を付ければ1か所と数えます。個数の誤りは、その部屋のどこに×を付けても構いません。<br><b>&lt;条件&gt;</b> 1. 主要構造部は${Q.f ? "耐火" : "非耐火"}構造。${Q.mado ? "この階は無窓階である。" : "この階は無窓階ではない。"}${L.vw ? "この階は主要な出入口から内部全体を見通すことができる。" : ""}${L.sl || ""} 2. ${hTxt(L)}。${L.beam ? `事務室Aに深さ${Q.bd}mの突出はり(点線)がある。` : "はり等はない。"} 3. 各機器は法令上必要とされる最少の個数とする。${(() => { const o = L.rooms.filter(r => r[8]); return o.length ? o.map(r => r[1]).join("・") + "の感知器は" + (Q.ok == "s2" ? "煙感知器(光電式スポット型 2種)" : "熱感知器(差動式スポット型 2種)") + "で設計されている" + (Q.mado ? "。" : "(設計上の前提であり、誤りではない)。") : "" })()}${Q.law ? "煙感知器は、法令上必要とされる場所以外には設置しない。" : ""}${stN(L)} 4. 機器収容箱は図の位置。${trm(L)}。図の外側の数値・各室の寸法の単位はm。</div><svg id="cv" viewBox="0 0 ${60 + L.W * S + 30} ${40 + L.H * S}" role="img"><title>設備図</title></svg><div class="card" id="lg"></div><div class="row"><span id="fc">×の数 0 / 誤り ${errs.length}か所</span><button id="g">判定</button><button id="u">×を全消去</button><button id="x">次の問題</button></div><div class="card" id="o"></div>`;
+      $("#x").onclick = () => T.d(rdC ? -1 : (ic + 1) % FP.length); $("#u").onclick = () => { xs = []; FMshow = false; dr(); $("#fc").textContent = "×の数 0 / 誤り " + errs.length + "か所" }; $("#g").onclick = jf; $("#cv").onclick = clk; $("#m").onclick = e => { const b = e.target.closest("button[data-q]"); if (b) T.d(+b.dataset.q) }; dr()
+    }
+    function jf() {
+      const inA = (q, a) => a.rect ? (q[0] >= a.rect[0] && q[0] <= a.rect[2] && q[1] >= a.rect[1] && q[1] <= a.rect[3]) : Math.hypot(q[0] - a.c[0], q[1] - a.c[1]) <= a.r, pairs = [];
+      xs.forEach((q, i) => errs.forEach((e, j) => { let sc = null; eareas(e).forEach(a => { if (inA(q, a)) { const v = a.rect ? 1.5 : Math.hypot(q[0] - a.c[0], q[1] - a.c[1]) / a.r; if (sc == null || v < sc) sc = v } }); if (sc != null) pairs.push([sc, i, j]) }));
+      pairs.sort((a, b) => a[0] - b[0]); const usedX = new Set(), got = new Set(); pairs.forEach(([, i, j]) => { if (!usedX.has(i) && !got.has(j)) { usedX.add(i); got.add(j) } });
+      const f = got.size, m = errs.map((e, i) => [got.has(i), `${i + 1}. ${e.t}:${e.m}`]), fp = xs.filter(q => !errs.some(e => eareas(e).some(a => inA(q, a)))).length; FMshow = true; dr();
+      $("#o").innerHTML = `<b>${f}/${errs.length}か所を発見</b>${fp ? `(誤りのない箇所への×が${fp}個あります)` : ""}<br>` + m.map(x => `<div class="${x[0] ? "ok" : "ng"}">${x[0] ? "○ 発見" : "× 見逃し"} ${x[1]}</div>`).join("") + `<div class="card"><b>出題意図</b> ${FP[ic].i}<br><span class="mu">図の緑の破線の円が誤りの場所です(番号は上の一覧に対応)。</span></div>`
+    }
+
+    /* ===== 操作ガイド(ツアー形式) ===== 見たかどうかは記録しない */
+    (() => {
+      // s: 光らせる要素のセレクタ(配列なら全部をまとめて囲む) / k: 出すタブ / up: 親へさかのぼる
+      const STEPS = [
+        { s: "#nav", t: "上のタブで、練習の種類を切り替えます。「使い方」は、いま開いているタブの分が表示されます。" },
+        { s: "#m > .row", k: "adcb", t: "「問題1〜」のボタンで、解く問題を選びます。" },
+        { s: '#m > .row button[data-q="-1"], #m > .row button[data-p="-1"]', k: "adcb", t: "「ランダム」を押すと、問題がランダムに選ばれます。" },
+        { s: "#m > .card", k: "dcb", t: "問題文と条件です。出題意図やヒントは、判定後の解説に出ます。" },
+        { s: "#m > .card", k: "a", t: "問題文と条件です。構造・天井高・はり・終端抵抗の方式などが書かれています。" },
+        // --- 平面図:間違い探し ---
+        { s: "#cv", k: "d", t: "図をタップして、誤りと思う箇所に×を付けます。もう一度タップすると消えます。" },
+        { s: "#fc", k: "d", t: "付けた×の数と、誤りの数が表示されます。" },
+        { s: "#lg", k: "d", t: "凡例です。記号の意味と、図にある個数を確認できます。" },
+        { s: "#u", k: "d", t: "付けた×をすべて消して、やり直せます。" },
+        // --- 平面図:製図 ---
+        { s: ['#tl [data-t="s2"]', '#tl [data-t="d2"]', '#tl [data-t="t1"]'], k: "a", t: "最初に、置きたい感知器の種類を選びます。選んだら、図の室内をタップして置きます。" },
+        { s: '#tl [data-t="o"]', k: "a", t: "終端抵抗(Ω)を付けるときに選びます。付ける感知器を、タップします。" },
+        { s: '#tl [data-t="w"]', k: "a", t: "配線を引くときに選びます。始点→終点の順に、機器をタップします。" },
+        { s: "#cr", k: "a", t: "配線の芯数を選びます。配線を引く前に、条件に合う芯数にしておきます。" },
+        { s: '#tl [data-t="e"]', k: "a", t: "置いた感知器や配線を消すときに選びます。消したいものをタップします。" },
+        { s: "#cv", k: "a", t: "ここが設備図です。機器収容箱は、図の位置に設置済みです。" },
+        { s: "#lg", k: "a", t: "凡例です。記号の意味と、図に置いた個数を確認できます。" },
+        { s: "#g", k: "a", t: "置き終えたら「判定」を押します。個数・種別・配線・芯数などが採点されます。" },
+        { s: "#v", k: "a", t: "「解答例」を押すと、模範の配置と配線が図に重なります。もう一度押すと消えます。" },
+        { s: "#u", k: "a", t: "「全消去」で、置いた感知器と配線をすべて消して、やり直せます。" },
+        // --- 系統図:穴埋め ---
+        { s: "#gv", k: "c", t: "系統図です。( )に入る電線の本数を考えます。" },
+        { s: "#gi", up: ".card", k: "c", t: "図の( )に当てはまる本数を、ここに入力します。" },
+        // --- 系統図:区域・本数 ---
+        { s: "#sy", k: "b", t: "系統図です。各階の条件から警戒区域と配線本数を考えます。" },
+        { s: "#zs", k: "b", t: "階ごとの区域番号を選んで、警戒区域を設定します。" },
+        { s: "#kbs", up: ".card", k: "b", t: "鳴動方式を選び、区間ごとのIV・HIVの本数を入力します。" },
+        // --- 感知器ハンドブック ---
+        { s: ".hb .dk-toc", k: "h", t: "目次のボタンを押すと、各項目へ移動できます。" },
+        { s: ".hb .card", k: "h", t: "感知器の早見表です。上から順に読み進められます。" },
+        // --- 共通(下側) ---
+        { s: "#g", k: "dcb", t: "答えたら「判定」を押します。採点と解説が表示されます。" },
+        { s: "#o", k: "dcb", t: "判定の結果と解説が、ここに出ます。出題意図も、ここで確認できます。" },
+        { s: "#o", k: "a", t: "判定すると、採点結果と解説が、ここに出ます。出題意図も、ここで確認できます。" },
+        { s: "#x", k: "adcb", t: "「次の問題」で、次の問題へ進みます。" },
+        { s: "#infoBtn", t: "この「info」ボタンから、使用方法と免責事項をいつでも確認できます。" }
+      ];
+      let live = null; // 実行中のツアー状態
+      const curTab = () => { const b = document.querySelector("nav button.on"); return b ? b.dataset.k : ""; };
+      const visible = el => !!el && !el.hidden && !el.closest("[hidden]") && el.getClientRects().length > 0 &&
+        (r => r.width > 0 && r.height > 0)(el.getBoundingClientRect());
+      // 画面に出ている要素だけの手順を作る(1つでも無い手順は飛ばす)
+      const build = () => {
+        const k = curTab(), out = [];
+        STEPS.forEach(st => {
+          if (st.k && st.k.indexOf(k) < 0) return;
+          const qs = Array.isArray(st.s) ? st.s : [st.s], els = [];
+          qs.forEach(q => { let el = document.querySelector(q); if (el && st.up) el = el.closest(st.up); if (visible(el)) els.push(el); });
+          if (els.length && els.length == qs.length) out.push({ els, t: st.t });
+        });
+        return out;
+      };
+      const union = els => els.map(e => e.getBoundingClientRect()).reduce((u, r) => u ? ({
+        top: Math.min(u.top, r.top), left: Math.min(u.left, r.left), right: Math.max(u.right, r.right), bottom: Math.max(u.bottom, r.bottom)
+      }) : ({ top: r.top, left: r.left, right: r.right, bottom: r.bottom }), null);
+      const place = () => {
+        if (!live) return;
+        const st = live.steps[live.i];
+        if (!st.els.every(visible)) return;
+        const vw = window.innerWidth, vh = window.innerHeight, pad = 4, m = 12;
+        const u = union(st.els), r = { top: u.top, left: u.left, bottom: u.bottom, width: u.right - u.left, height: u.bottom - u.top }, hl = live.hl, tip = live.tip;
+        hl.style.top = (r.top - pad) + "px"; hl.style.left = (r.left - pad) + "px";
+        hl.style.width = (r.width + pad * 2) + "px"; hl.style.height = (r.height + pad * 2) + "px";
+        // 吹き出しの位置:下→上→画面下端、の順に空きを探す
+        const tw = tip.offsetWidth, th = tip.offsetHeight;
+        let top, left = Math.min(Math.max(m, r.left), vw - tw - m); if (left < m) left = m;
+        if (r.bottom + pad + m + th <= vh - m) top = r.bottom + pad + m;
+        else if (r.top - pad - m - th >= m) top = r.top - pad - m - th;
+        else top = Math.max(m, vh - th - m);
+        tip.style.top = top + "px"; tip.style.left = left + "px";
+      };
+      const show = i => {
+        live.i = i; const n = live.steps.length, st = live.steps[i], tip = live.tip;
+        tip.querySelector(".ttab").textContent = "いま開いているタブ:" + (tabs[curTab()] || ""); tip.querySelector(".tpg").textContent = (i + 1) + "/" + n;
+        tip.querySelector(".ttx").textContent = st.t;
+        tip.querySelector(".tbk").disabled = i == 0;
+        tip.querySelector(".tnx").textContent = i == n - 1 ? "終了" : "次へ";
+        // 大きい要素は上端、それ以外は中央へ(瞬時にスクロールして測定のずれを防ぐ)
+        const u = union(st.els), big = (u.bottom - u.top) > window.innerHeight * .55;
+        st.els[0].scrollIntoView({ block: big ? "start" : "center", inline: "nearest", behavior: "auto" });
+        place(); tip.querySelector(".tnx").focus({ preventScroll: true });
+      };
+      const close = () => {
+        if (!live) return;
+        window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true);
+        document.removeEventListener("keydown", key, true);
+        live.bd.remove(); live.hl.remove(); live.tip.remove(); live = null;
+      };
+      function key(e) {
+        if (!live) return;
+        if (e.key == "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+        else if (e.key == "ArrowRight") { e.preventDefault(); next(); }
+        else if (e.key == "ArrowLeft") { e.preventDefault(); if (live.i > 0) show(live.i - 1); }
+      }
+      const next = () => { if (live.i >= live.steps.length - 1) close(); else show(live.i + 1); };
+      const start = () => {
+        if (live) return;
+        $("#infoOv").hidden = true;
+        const steps = build(); if (!steps.length) return;
+        const bd = document.createElement("div"); bd.id = "tourBd";
+        const hl = document.createElement("div"); hl.id = "tourHl";
+        const tip = document.createElement("div"); tip.id = "tourTip"; tip.setAttribute("role", "dialog"); tip.setAttribute("aria-label", "操作ガイド"); tip.setAttribute("aria-live", "polite");
+        tip.innerHTML = '<div class="ttab"></div><div class="tpg"></div><div class="ttx"></div><div class="tbt"><button type="button" class="tcl">閉じる</button><button type="button" class="tbk">戻る</button><button type="button" class="tnx on">次へ</button></div>';
+        document.body.append(bd, hl, tip);
+        tip.querySelector(".tcl").onclick = close;
+        tip.querySelector(".tbk").onclick = () => { if (live.i > 0) show(live.i - 1) };
+        tip.querySelector(".tnx").onclick = next;
+        live = { steps, i: 0, bd, hl, tip };
+        window.addEventListener("resize", place); window.addEventListener("scroll", place, true);
+        document.addEventListener("keydown", key, true);
+        show(0);
+      };
+      // 「使い方」→ タブを選ぶ → そのタブに切り替えて説明を始める
+      const pick = $("#tourPick"), st0 = $("#tourStart");
+      const fill = () => {
+        const cur = curTab();
+        pick.innerHTML = Object.entries(tabs).map(([k, v]) => `<button type="button" data-tk="${k}"${k == cur ? ' class="on"' : ""}>${v}${k == cur ? "(いま開いているタブ)" : ""}</button>`).join("");
+      };
+      const fold = () => { pick.hidden = true; st0.setAttribute("aria-expanded", "false"); };
+      st0.setAttribute("aria-expanded", "false");
+      st0.onclick = () => { const open = pick.hidden; if (open) fill(); pick.hidden = !open; st0.setAttribute("aria-expanded", String(open)); };
+      pick.onclick = e => { const b = e.target.closest("button[data-tk]"); if (!b) return; const k = b.dataset.tk; fold(); if (k != curTab()) go(k); start(); };
+      $("#infoBtn").addEventListener("click", fold);
+    })();
+    go("d");
+  </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js", { updateViaCache: "none" })
+      .catch(error => console.error("PWA登録失敗:", error));
+  });
+}
+</script>
+</body>
+
+</html>
