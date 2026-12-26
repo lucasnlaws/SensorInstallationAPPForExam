@@ -3,7 +3,7 @@
 // ========================
 
 // アプリごとに固有の名前（他アプリと重複させない）
-const CACHE_PREFIX = "my-web-app";
+const CACHE_PREFIX = "SensorInstallationAPPForExam";
 
 // アプリ更新時に v1 → v2 → v3 と変更する
 const CACHE_VERSION = "v1";
