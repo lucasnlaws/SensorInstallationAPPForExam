@@ -6,7 +6,7 @@
 const CACHE_PREFIX = "SensorInstallationAPPForExam";
 
 // アプリ更新時に v1 → v2 → v3 と変更する
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 
 // 必ず存在するファイルだけを登録する
